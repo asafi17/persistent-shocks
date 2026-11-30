@@ -211,7 +211,8 @@ E[x_t | \nu_t , Y_{t-1}]
 &=
 E[x_t | Y_{t-1}]+\frac{\operatorname{Cov}(x_t,\nu_t | Y_{t-1})}{\operatorname{Var}(\nu_t|Y_{t-1})}(\nu_t-E[\nu_t | Y_{t-1}]) \\ 
 &= \hat{x}_{t | t-1} + \underbrace{\frac{P_{t|t-1}}{P_{t|t-1} + R}}_{\text{Kalman Gain}, K_t} ( \nu_t) \\ 
-\boxed{\hat{x}_{t|t} = \hat{x}_{t | t-1} + K_t \nu_t}
+\hat{x}_{t|t} = \hat{x}_{t | t-1} + K_t \nu_t \\ 
+\boxed{\hat{x}_{t|t} = \hat{x}_{t | t-1} + K_t ( y_t - \hat{x}_{t|t-1})}
 \end{aligned}
 $$
 
