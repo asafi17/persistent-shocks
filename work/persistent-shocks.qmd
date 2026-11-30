@@ -1301,7 +1301,7 @@ $$
 -\frac{1}{2Q^U}\frac{\partial S_U(F,B^U)}{\partial F}
 =
 \frac{1}{Q^U}
-\sum_{(i,t)\in\mathcal U}
+\sum_{(i,t)\in  U}
 \mathbb E_k\!\left[
 z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
 \right].
@@ -1316,13 +1316,13 @@ $$
     F\left[
       \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[z_{i,t-1}^2]
       +
-        \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[z_{i,t-1}^2]
+        \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[z_{i,t-1}^2]
       \right]
     ={}&
       \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}
     \mathbb E_k[(z_{it}-B^E)z_{i,t-1}]\\
     &+
-      \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}
+      \frac{1}{Q^U}\sum_{(i,t)\in U}
     \mathbb E_k[(z_{it}-B^U)z_{i,t-1}].
     \end{aligned}
 $$
@@ -1336,11 +1336,11 @@ $$
       \frac{
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[(z_{it}-B^E)z_{i,t-1}]
         +
-          \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[(z_{it}-B^U)z_{i,t-1}]
+          \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[(z_{it}-B^U)z_{i,t-1}]
       }{
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[z_{i,t-1}^2]
         +
-          \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[z_{i,t-1}^2]
+          \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[z_{i,t-1}^2]
       }
       \\
 \boxed{= \frac{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^E \hat{z}_{i,t-1}) + \frac{1}{Q^U} \sum_{(i,t) \in U} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^U \hat{z}_{i,t-1})}{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} (M_{it}[2,2] + \hat{z}_{i,t-1}^2) + \frac{1}{Q^U} \sum_{(i,t) \in U}(M_{i,t}[2,2] + \hat{z}_{i,t-1}^2)}}.
@@ -1383,11 +1383,11 @@ Then we can solve for $B^U$ in the same way.
 $$ 
 \begin{aligned}
 \frac{\partial}{\partial B^U}
-\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right] &= -\frac{\sum_{(i,t \in U)}(E_k[(z_{it} - F z_{i,t-1} - B^U)^2]}{2 Q^U} \\
-&=\frac{\partial}{\partial B^U}\left[ - \frac{1}{2 Q^U} \sum_{(i,t) \in U}E_k[z_{it}^2] - 2FE_k[z_{it} z_{i,t-1}]- 2 B^U E_k[z_{it}] + 2B^U F E_k[z_{i,t-1}] + F^2 E_k[z_{i,t-1}^2 ] + (B^U)^2  \right]\\
+\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right] &= \frac{\partial}{\partial B^U} \left[ -\frac{\sum_{(i,t) \in U}E_k[(z_{it} - F z_{i,t-1} - B^U)^2]}{2 Q^U} \right] \\
+&=\frac{\partial}{\partial B^U}\left[ - \frac{1}{2 Q^U} \sum_{(i,t) \in U} (E_k[z_{it}^2] - 2FE_k[z_{it} z_{i,t-1}]- 2 B^U E_k[z_{it}] + 2B^U F E_k[z_{i,t-1}] + F^2 E_k[z_{i,t-1}^2 ] + (B^U)^2)  \right]\\
 &= - \frac{1}{2 Q^U} \sum_{(i,t) \in U}(-2 E_k[z_{it}] + 2FE_k [z_{i,t-1}] + 2 B^U) \\ 
 &= - \frac{1}{ Q^U} \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}] + B^U) \\ 
-&= - \frac{1}{ Q^U}\left[ \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}])\right] + \frac{N_U B^U}{Q^U} \\
+&= - \frac{1}{ Q^U}\left[ \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}])\right] - \frac{N_U B^U}{Q^U} \\
 \end{aligned}
 $$
 :::
@@ -1410,8 +1410,9 @@ $$
 
 ### The recipe 
 
-1. Try a value of $F$   
-2. Compute the best intercepts $B^U$ and $B^E$ for that trial $F$.    
+0. Initialize parameters and implement kalman smoother  
+1. Update F using the closed-form derivation  
+2. Compute the best intercepts $B^U$ and $B^E$ for that $F$.    
 3. Compute the trial variances. Given that $F$ and those intercepts, compute $Q^U$ and $Q^E$ from each group’s average expected squared residual. Use them to score the trial $F$  
 4. Keep the best-scoring $F$ and the intercepts and variances that went with it. Those five values become the new transition parameters together  
 5. Repeat the Kalman smoother using the updated parameters  
@@ -1421,12 +1422,12 @@ $$
 
 ```{r inputs}
 B_E = 0.02
-B_U = 0.01
+B_U = -0.1
 Q_E = 0.04
 Q_U = 0.09
 
-lE = df[,'lE']
-lU = df[,'lU']
+lE = df[,'lE'] == 1
+lU = df[,'lU'] == 1
 ks = kalman_smoother(
   F_mat = F_mat, 
   zeta_0 = zeta_0, 
@@ -1439,23 +1440,23 @@ ks = kalman_smoother(
 
 ```{r EM-update-Fmat}
 
-EM_update_Fmat = function(ks, B_E, Q_E, lE, lU) {
+EM_update_Fmat = function(ks, B_E, B_U, Q_E, Q_U, lE, lU) {
   # Numerator
   ## employed worker-periods term
-  F_mat_new = (1 / Q_E) * (sum(unlist(lapply(
+  F_mat_new = ((1 / Q_E) * (sum(unlist(lapply(
     X = ks[lE],
     FUN = function(x) {
       x$M_smooth[1, 2]
     }
   )) +
     unlist(lapply(
-      X = ks,
+      X = ks[lE],
       FUN = function(x) {
         x$zeta_smooth[1, 1] * x$zeta_smooth[2, 1]
       }
     )) -
     unlist(lapply(
-      X = ks,
+      X = ks[lE],
       FUN = function(x) {
         x$zeta_smooth[2, 1] * B_E
       }
@@ -1468,17 +1469,17 @@ EM_update_Fmat = function(ks, B_E, Q_E, lE, lU) {
       }
     )) +
       unlist(lapply(
-        X = ks,
+        X = ks[lU],
         FUN = function(x) {
           x$zeta_smooth[1, 1] * x$zeta_smooth[2, 1]
         }
       )) -
       unlist(lapply(
-        X = ks,
+        X = ks[lU],
         FUN = function(x) {
-          x$zeta_smooth[2, 1] * B_E
+          x$zeta_smooth[2, 1] * B_U
         }
-      )))) /
+      ))))) /
     # Denominator
     (
       ## Employed-worker term
@@ -1503,15 +1504,18 @@ EM_update_Fmat = function(ks, B_E, Q_E, lE, lU) {
   
   F_mat_new = matrix(data = c(F_mat_new, 0, 1, 0), byrow = T, nrow = 2)
 }
-F_mat_new = EM_update_Fmat(ks = ks, B_E = B_E, Q_E = Q_E, lE = lE, lU = lU)
-
+F_mat_new = EM_update_Fmat(ks = ks, 
+                           B_E = B_E,
+                           B_U = B_U,
+                           Q_E = Q_E, 
+                           Q_U = Q_U,
+                           lE = lE, 
+                           lU = lU)
+F_mat_new
 ```
 
 
-```{r, EM-update-Q}
-EM_update_Q_U = function(ks, B_U, F_mat)
 
-```
 
 
 
