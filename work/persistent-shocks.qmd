@@ -1168,6 +1168,7 @@ $$
 
 taking the log-likelihood we get
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 
 $$
 \begin{aligned}
@@ -1177,7 +1178,7 @@ $$
 &= - .5 \ln(2 \pi Q^U) - \frac{(r^U_{it})^2}{2 Q^U}
 \end{aligned}
 $$
-
+:::
 
 The residual measures the state equation's prediction error. The log-density then scores that miss under the candidate shock variance $Q^U$. However, once again, we need to work with expectations because persistent earnings are latent. So if we take the *expectation* of this log-likelihood, we get (recall that $Q^U$ is fixed):
 
@@ -1187,6 +1188,7 @@ $$
 
 Next, let $U$ be the set of worker-year transitions in which the worker is unemployed in year $t$, and let $N_U$ be the number of those transitions. Adding their expected log-density contribution gives: 
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
 \sum_{(i,t)\in U}
 \mathbb E_k[\ln f_\theta(z_{it}\mid z_{i,t-1})]
@@ -1195,6 +1197,7 @@ $$
 -\frac{1}{2Q^U}
 \sum_{(i,t)\in U}\mathbb E_k[(r^U_{it})^2].
 $$
+:::
 
 where the expectation averages over plausible latent state pairs within each transition. Let $S_U =  \sum_{(i,t)\in U}\mathbb E_k[(r^U_{it})^2]$. The sum adds those contributions across transitions. 
 
@@ -1214,17 +1217,22 @@ $$
 $$
 and its expectation is 
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
 \begin{aligned}
 E_k[(r^{E}_{it})^2] &= E_k[ (z_{it} - F z_{i,t-1} - B^E)^2] \\ 
 &= \boxed{(\hat{z}_{it|T} - F \hat{z}_{i,t-1|T} - B^E)^2 + M_{it|T}[1,1] + F^2 M_{it|T}[2,2] -2FM_{it|T}[1,2]}
 \end{aligned}
 $$
+:::
+
+
 
 ### Scoring the square of the transition residual during employment with log-likelihood
 
 Let $\mathcal E$ be the set of employed worker-year transitions and $N_E$ their count. Using the same calculation as for unemployment, the employed transitions contribute 
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
 \sum_{(i,t)\in \mathcal E}
 \mathbb E_k[\ln f_\theta(z_{it}\mid z_{i,t-1})]
@@ -1233,7 +1241,7 @@ $$
 -\frac{1}{2Q^E}
 \sum_{(i,t)\in \mathcal E}\mathbb E_k[(r^E_{it})^2].
 $$
-
+:::
 
 ### The combined objective function
 
@@ -1241,6 +1249,7 @@ A single persistence parameter $F$ has to fit both employed and unemployed perio
 
 Let $S_E(F,B^E)$ and $S_U(F,B^U)$ be the sums of expected squared transition residuals in the two groups. Dropping the constant terms, the combined objective is
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
   \ell_{\mathrm{trans}}
   =
@@ -1250,6 +1259,7 @@ $$
     \underbrace{-\frac{N_U}{2}\ln Q^U
       -\frac{S_U(F,B^U)}{2Q^U}}_{\text{unemployed transitions}}.
 $$
+:::
 
 ### Updating the persistence parameter $\widehat F$
 
@@ -1297,7 +1307,9 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
 \right].
 $$
 
-Set your derivative equal to zero. Move the two terms containing $F$ to the left and factor out $F$:
+Set our derivative equal to zero. Move the two terms containing $F$ to the left and factor out $F$:
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 
 $$
 \begin{aligned}
@@ -1314,13 +1326,13 @@ $$
     \mathbb E_k[(z_{it}-B^U)z_{i,t-1}].
     \end{aligned}
 $$
-
+:::
 
 Divide by the bracket to get
 
+::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
-  \boxed{
-    \widehat F=
+\widehat F =
       \frac{
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[(z_{it}-B^E)z_{i,t-1}]
         +
@@ -1329,9 +1341,11 @@ $$
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[z_{i,t-1}^2]
         +
           \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[z_{i,t-1}^2]
-      }.
-  }
+      }
+      \\
+\boxed{= \frac{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^E \hat{z}_{i,t-1}) + \frac{1}{Q^U} \sum_{(i,t) \in U} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^U \hat{z}_{i,t-1})}{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} (M_{it}[2,2] + \hat{z}_{i,t-1}^2) + \frac{1}{Q^U} \sum_{(i,t) \in U}(M_{i,t}[2,2] + \hat{z}_{i,t-1}^2)}}.
 $$
+:::
 
 This gives the best unconstrained $F$ for fixed intercepts and variances, provided the denominator is positive.
 
@@ -1340,7 +1354,6 @@ This gives the best unconstrained $F$ for fixed intercepts and variances, provid
 To update the employment status-specific parameters differentiate the summed expectation of log-likelihoods during unemployment expression with respect to $Q^U$, set it equal to zero and multiply through by $2(Q^U)^2$. You get
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \frac{\partial}{\partial Q^U}
 \left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right]
@@ -1352,7 +1365,6 @@ $$
 \boxed{\frac{1}{N_U}\sum_{(i,t)\in U}
 \mathbb E_k[(r^U_{it})^2]}.
 $$
-
 :::
 
 The employed-specific version is: 
@@ -1368,7 +1380,6 @@ $$
 Then we can solve for $B^U$ in the same way.
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$ 
 \begin{aligned}
 \frac{\partial}{\partial B^U}
@@ -1379,7 +1390,6 @@ $$
 &= - \frac{1}{ Q^U}\left[ \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}])\right] + \frac{N_U B^U}{Q^U} \\
 \end{aligned}
 $$
-
 :::
 
 Now set this equal to 0 
@@ -1405,4 +1415,103 @@ $$
 3. Compute the trial variances. Given that $F$ and those intercepts, compute $Q^U$ and $Q^E$ from each group’s average expected squared residual. Use them to score the trial $F$  
 4. Keep the best-scoring $F$ and the intercepts and variances that went with it. Those five values become the new transition parameters together  
 5. Repeat the Kalman smoother using the updated parameters  
+
+
+## Coding the EM
+
+```{r inputs}
+B_E = 0.02
+B_U = 0.01
+Q_E = 0.04
+Q_U = 0.09
+
+lE = df[,'lE']
+lU = df[,'lU']
+ks = kalman_smoother(
+  F_mat = F_mat, 
+  zeta_0 = zeta_0, 
+  M_0 = M_0,
+  R = R,
+  df = df
+)
+
+```
+
+```{r EM-update-Fmat}
+
+EM_update_Fmat = function(ks, B_E, Q_E, lE, lU) {
+  # Numerator
+  ## employed worker-periods term
+  F_mat_new = (1 / Q_E) * (sum(unlist(lapply(
+    X = ks[lE],
+    FUN = function(x) {
+      x$M_smooth[1, 2]
+    }
+  )) +
+    unlist(lapply(
+      X = ks,
+      FUN = function(x) {
+        x$zeta_smooth[1, 1] * x$zeta_smooth[2, 1]
+      }
+    )) -
+    unlist(lapply(
+      X = ks,
+      FUN = function(x) {
+        x$zeta_smooth[2, 1] * B_E
+      }
+    )))) +
+    ## unemployed worker-periods term
+    (1 / Q_U) * (sum(unlist(lapply(
+      X = ks[lU],
+      FUN = function(x) {
+        x$M_smooth[1, 2]
+      }
+    )) +
+      unlist(lapply(
+        X = ks,
+        FUN = function(x) {
+          x$zeta_smooth[1, 1] * x$zeta_smooth[2, 1]
+        }
+      )) -
+      unlist(lapply(
+        X = ks,
+        FUN = function(x) {
+          x$zeta_smooth[2, 1] * B_E
+        }
+      )))) /
+    # Denominator
+    (
+      ## Employed-worker term
+      (1 / Q_E) * (sum(unlist(
+        lapply(
+          X = ks[lE],
+          FUN = function(x) {
+            x$M_smooth[2, 2] + (x$zeta_smooth[2, 1]^2)
+          }
+        )
+      )))  +
+        ## Unemployed-worker term
+        (1 / Q_U) * (sum(unlist(
+          lapply(
+            X = ks[lU],
+            FUN = function(x) {
+              x$M_smooth[2, 2] + (x$zeta_smooth[2, 1]^2)
+            }
+          )
+        )))
+    )
+  
+  F_mat_new = matrix(data = c(F_mat_new, 0, 1, 0), byrow = T, nrow = 2)
+}
+F_mat_new = EM_update_Fmat(ks = ks, B_E = B_E, Q_E = Q_E, lE = lE, lU = lU)
+
+```
+
+
+```{r, EM-update-Q}
+EM_update_Q_U = function(ks, B_U, F_mat)
+
+```
+
+
 
