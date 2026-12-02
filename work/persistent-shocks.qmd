@@ -309,7 +309,7 @@ $$
 y_{it} = H(l_{i,t}) \zeta_{it} + l_{E,it}\omega_{it}
 $$
 
-where
+where $\omega_{it} \sim N(0, R)$ and R is the variance of temporary earnings shocks.
 
 $$
 H = \begin{bmatrix} l_{E,it} & 0 \end{bmatrix}
@@ -392,7 +392,7 @@ $$
 ```{r two-state-filter}
 rm(list=setdiff(ls(), 'df'))
 
-F_mat = matrix(data = c(0.93, 0, 1, 0), byrow = T, nrow = 2)
+F_mat = matrix(data = c(0.93, 0, 1, 0), byrow = TRUE, nrow = 2)
 zeta_0 = matrix(data = c(0, 0), ncol = 1) # initial state guess
 M_0 = matrix(c(0.2,0,0,0), ncol = 2, byrow = T)
 R = .05
@@ -426,9 +426,9 @@ kalman_filter = function(F_mat,
     
     # store Q depending on employment status
     Q = if (employ)
-      matrix(c(Q_E, 0, 0, 0), ncol = 2, byrow = T)
+      matrix(c(Q_E, 0, 0, 0), ncol = 2, byrow = TRUE)
     else
-      matrix(c(Q_U, 0, 0, 0), ncol = 2, byrow = T)
+      matrix(c(Q_U, 0, 0, 0), ncol = 2, byrow = TRUE)
     
     # 1) generate a priori estimate (from process equation)
     zeta_minus = F_mat %*% zeta_0 + B
@@ -1155,7 +1155,7 @@ $$
 
 :::{.callout-note}
 
-Recall that the conditional normal conditional density function is: 
+Recall that the conditional normal density function is:
 
 $$
 f_{Y|X}(y|x) = \frac{1}{\sqrt{2 \pi \sigma^2_{Y|X}}} \exp( - \frac{(y - \mu_{Y|X})^2}{2 \sigma^2_{Y|X}})
@@ -1349,32 +1349,6 @@ $$
 
 This gives the best unconstrained $F$ for fixed intercepts and variances, provided the denominator is positive.
 
-### Updating variance parameters: $\widehat{Q}^U, \widehat Q^E$
-
-To update the employment status-specific parameters differentiate the summed expectation of log-likelihoods during unemployment expression with respect to $Q^U$, set it equal to zero and multiply through by $2(Q^U)^2$. You get
-
-::: {style="overflow-x: auto; overflow-y: hidden;"}
-$$
-\frac{\partial}{\partial Q^U}
-\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right]
-=
--\frac{N_U}{2Q^U}+\frac{S_U}{2(Q^U)^2} = 0 \\
-\frac{N_U}{2Q^U} = \frac{S_U}{2(Q^U)^2} \\ 
-\widehat Q^U(F,B^U)
-=
-\boxed{\frac{1}{N_U}\sum_{(i,t)\in U}
-\mathbb E_k[(r^U_{it})^2]}.
-$$
-:::
-
-The employed-specific version is: 
-
-$$
-\boxed{\widehat Q^E(F, B^E) = \frac{1}{N_E}\sum_{(i,t)\in \mathcal E}
-\mathbb E_k[(r^E_{it})^2]}.
-$$
-
-
 ### Updating intercept parameters: $\widehat{B}^U, \widehat B^E$
 
 Then we can solve for $B^U$ in the same way.
@@ -1408,6 +1382,125 @@ $$
 \boxed{\widehat{B}^E(F) = \frac{1}{N_E} \sum_{(i,t) \in \mathcal E} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
 $$
 
+
+### Updating variance parameters: $\widehat{Q}^U, \widehat Q^E$
+
+To update the employment status-specific parameters differentiate the summed expectation of log-likelihoods during unemployment expression with respect to $Q^U$, set it equal to zero and multiply through by $2(Q^U)^2$. You get
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+$$
+\frac{\partial}{\partial Q^U}
+\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right]
+=
+-\frac{N_U}{2Q^U}+\frac{S_U}{2(Q^U)^2} = 0 \\
+\frac{N_U}{2Q^U} = \frac{S_U}{2(Q^U)^2} \\ 
+\widehat Q^U(F,B^U)
+=
+\boxed{\frac{1}{N_U}\sum_{(i,t)\in U}
+\mathbb E_k[(r^U_{it})^2]}.
+$$
+:::
+
+The employed-specific version is: 
+
+$$
+\boxed{\widehat Q^E(F, B^E) = \frac{1}{N_E}\sum_{(i,t)\in \mathcal E}
+\mathbb E_k[(r^E_{it})^2]}.
+$$
+
+### Updating the measurement variance parameter $R$
+
+Similar approach for $R$ but we need to work with a measurement residual, not the transition one. The measurement residual residual, and its expectation are defined as:
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+
+$$
+\mathbb E_k[(y_{it} - z_{it})^2] = (y_{it} - \hat z_{it|T})^2 + M_{it|T}[1,1]
+$$
+:::
+
+The log-density of one employed observation
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+$$
+\ln f(y_{it}\mid z_{it}; R) = -\tfrac12 \ln(2\pi R) - \frac{(y_{it} - z_{it})^2}{2R}
+$$
+:::
+
+If we sum the expected log-density over employed periods
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+$$
+\ell_{\mathrm{meas}} = -\frac{N_E}{2}\ln(2\pi R) - \frac{S_R}{2R},
+\qquad S_R = \sum_{(i,t)\in\mathcal E}\mathbb E_k[(y_{it} - z_{it})^2]
+$$
+:::
+
+and differentiate and set to zero, we find:
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+$$
+\frac{\partial \ell_{\mathrm{meas}}}{\partial R} = -\frac{N_E}{2R} + \frac{S_R}{2R^2} = 0
+\quad\Longrightarrow\quad
+\boxed{\widehat R = \frac{1}{N_E}\sum_{(i,t)\in\mathcal E}
+\left[(y_{it} - \hat z_{it|T})^2 + M_{it|T}[1,1]\right]}
+$$
+:::
+
+
+### Updating the state variance, $Q_0$
+
+Each person's initial persistent earnings is a draw from a normal with mean zero and variance $Q_0$. 
+
+$$
+z_{i0} \sim N(0, Q_0)
+$$
+
+We can store the log-density of one person's draw. This is the normal density:
+
+::: {style="overflow-x: auto; overflow-y: hidden;"}
+$$
+f(z_{i0}; Q_0) = \frac{1}{\sqrt{2\pi Q_0}}\exp\!\left(-\frac{z_{i0}^2}{2Q_0}\right)
+\quad\Longrightarrow\quad
+\ln f(z_{i0}; Q_0) = -\tfrac12\ln(2\pi Q_0) - \frac{z_{i0}^2}{2Q_0}
+$$
+:::
+
+Then, as with the other parameters, we take the expectation, because $z_0$ is not observed. Only $z_0^2$ is random.
+
+$$
+\mathbb E_k[z_{i0}^2] = \operatorname{Var}_k(z_{i0}) + \mathbb E_k[z_{i0}]^2
+= M_{i,1|T}[2,2] + \hat z_{i,0|T}^2
+$$
+
+Add up over the N people. Writing $S_0$ for the sum of the expected squares:
+
+$$
+\ell_0 = -\frac{N}{2}\ln(2\pi Q_0) - \frac{S_0}{2Q_0},
+\qquad
+S_0 = \sum_{i=1}^{N}\mathbb E_k[z_{i0}^2]
+$$
+
+Differentiate with respect to $Q_0$ and set to zero.
+
+$$
+\frac{\partial \ell_0}{\partial Q_0} = -\frac{N}{2Q_0} + \frac{S_0}{2Q_0^2} = 0
+$$
+
+Multiply through by $2 Q_0^2$:
+
+$$
+-N Q_0 + S_0 = 0
+\quad\Longrightarrow\quad
+\widehat Q_0 = \frac{S_0}{N}
+$$
+
+provides us with:
+
+$$
+\boxed{\widehat Q_0 = \frac{1}{N}\sum_{i=1}^{N}\left[\hat z_{i,0|T}^2 + M_{i,1|T}[2,2]\right]}
+$$
+
 ### The recipe 
 
 0. Initialize parameters and implement kalman smoother  
@@ -1420,23 +1513,7 @@ $$
 
 ## Coding the EM
 
-```{r inputs}
-B_E = 0.02
-B_U = -0.1
-Q_E = 0.04
-Q_U = 0.09
-
-lE = df[,'lE'] == 1
-lU = df[,'lU'] == 1
-ks = kalman_smoother(
-  F_mat = F_mat, 
-  zeta_0 = zeta_0, 
-  M_0 = M_0,
-  R = R,
-  df = df
-)
-
-```
+### Persistence, $F$
 
 ```{r EM-update-Fmat}
 
@@ -1502,19 +1579,304 @@ EM_update_Fmat = function(ks, B_E, B_U, Q_E, Q_U, lE, lU) {
         )))
     )
   
-  F_mat_new = matrix(data = c(F_mat_new, 0, 1, 0), byrow = T, nrow = 2)
+  F_mat_new = matrix(data = c(F_mat_new, 0, 1, 0), byrow = TRUE, nrow = 2)
 }
-F_mat_new = EM_update_Fmat(ks = ks, 
-                           B_E = B_E,
-                           B_U = B_U,
-                           Q_E = Q_E, 
-                           Q_U = Q_U,
-                           lE = lE, 
-                           lU = lU)
-F_mat_new
+
 ```
 
 
+### Employment-specific intercepts $B^E, B^U$
+
+```{r EM-update-Bs}
+EM_update_B = function(F_mat_new, ks, lE, lU) {
+  
+  zeta_smooth = sapply(
+    X = ks, 
+    FUN = function(x)
+      x$zeta_smooth
+  )
+  B_E_new = sum(zeta_smooth[1, ][lE] - F_mat_new[1,1]*zeta_smooth[2,][lE]) / sum(lE)
+  B_U_new = sum(zeta_smooth[1, ][lU] - F_mat_new[1,1]*zeta_smooth[2,][lU]) / sum(lU)
+  
+  return(list(B_E_new = B_E_new, B_U_new = B_U_new))
+}
+
+```
+
+### Employment-specific persistent income variances $Q^E, Q^U$
+
+```{r EM-update-Qs}
+
+EM_update_Q = function(ks, lE, lU, F_mat, B_E, B_U) {
+  
+  # store zetas
+  zeta = sapply(X = ks, FUN = function(x) x$zeta_smooth)
+  zeta_E = as.matrix(zeta[, which(lE)])
+  zeta_U = as.matrix(zeta[, which(lU)])
+  
+  # store covariance matrices 
+  m_11 = sapply(X = ks, FUN = function(x) x$M_smooth[1,1])
+  m_12 = sapply(X = ks, FUN = function(x) x$M_smooth[1,2])
+  m_22 = sapply(X = ks, FUN = function(x) x$M_smooth[2,2])
+  
+  # compute transition residual for employed-periods
+  r_E = (zeta_E[1,] - (F_mat[1,1]*zeta_E[2,] + B_E))^2 + m_11[which(lE)] + (F_mat[1,1]^2)*m_22[which(lE)] - 2 * F_mat[1,1]*m_12[which(lE)]
+  
+  # compute transition residual for unemployed-periods
+  r_U = (zeta_U[1,] - (F_mat[1,1]*zeta_U[2,] + B_U))^2 + m_11[which(lU)] + (F_mat[1,1]^2)*m_22[which(lU)] - 2 * F_mat[1,1]*m_12[which(lU)]
+  
+  # compute employed variance 
+  Q_E_new = (1/sum(lE)) * sum(r_E)
+  
+  # compute unemployed variance
+  Q_U_new = (1/sum(lU)) * sum(r_U)
+  
+  return(list(Q_U_new = Q_U_new, Q_E_new = Q_E_new))
+}
+
+```
+
+### Measurement variance $R$
+
+```{r EM-update-R}
+EM_update_R = function(y, ks, lE) {
+  
+  z_it = sapply(X = ks, FUN = function(x) x$zeta_smooth)[1,]
+  m_11 = sapply(X = ks, FUN = function(x) x$M_smooth[1,1])
+  R_new = sum( (y[lE] - z_it[lE])^2 + m_11[lE]) / sum(lE)
+  return(R_new)
+}
+
+```
+
+### Initial state variance $Q_0$
+
+```{r EM-update-Q0}
+EM_update_Q0 = function(ks) {
+  ks[[1]]$zeta_smooth[2, 1]^2 + ks[[1]]$M_smooth[2, 2]
+}
+
+```
+
+### Log-likelihood scoring 
+
+```{r EM-update-log-likelihood}
+EM_update_log_likelihood = function(F_mat, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, df) {
+  kf = kalman_filter(F_mat = F_mat, B_E = B_E, B_U = B_U, Q_E = Q_E, Q_U = Q_U,
+                     zeta_0 = zeta_0, M_0 = M_0, R = R, df = df)
+  ll = 0
+  for (i in 1:nrow(df)) {
+    if (df[i, 'lE'] == 1) {
+      v = df[i, 'y_t'] - kf[[i]]$zeta_minus[1, 1]   # forecast error
+      S = kf[[i]]$M_minus[1, 1] + R                  # its variance
+      ll = ll - 0.5 * (log(2 * pi) + log(S) + v^2 / S)
+    }
+  }
+  ll
+}
+
+```
+
+### Iterative umbrella while loop
+
+```{r inputs}
+rm(list = setdiff(ls(), c(ls()[grepl('EM', ls())], 
+                          ls()[grepl('kalman', ls())])))
+B_E = 0.02
+B_U = -0.1
+Q_E = 0.04
+Q_U = 0.09
+R = 0.05
+F_0 = 0.93
+Q_0 = 0.2 # initial state variance
+M_0 = matrix(c(Q_0, 0, 0,0), nrow = 2, byrow = TRUE)
+F_mat_0 = matrix(data = c(F_0, 0, 1, 0), byrow = TRUE, nrow = 2)
+zeta_0 = matrix(data = c(0, 0), ncol = 1) # initial state guess
+
+df = cbind(
+  id = rep(1, 5),
+  t = 1:5, 
+  lE = c(1,1,0,1,1),
+  lU = c(0,0,1,0,0),
+  y_t = c(.25, .42, NA, .1, .3)
+)
+
+```
+
+```{r EM-update-input-checks}
+
+check_df = function(df) {
+  cols = c('id', 't', 'lE', 'lU', 'y_t')
+  if (!is.matrix(df) || !is.numeric(df))
+    stop("df must be a numeric matrix (build it with cbind(), not data.frame())")
+  if (!all(cols %in% colnames(df)))
+    stop("df is missing column(s): ", paste(setdiff(cols, colnames(df)), collapse = ", "))
+  if (anyNA(df[, c('id', 't', 'lE', 'lU')]))
+    stop("id, t, lE and lU must not contain missing values")
+  if (!all(df[, 'lE'] %in% c(0, 1)) || !all(df[, 'lU'] %in% c(0, 1)))
+    stop("lE and lU must be 0 or 1")
+  if (any(df[, 'lE'] + df[, 'lU'] != 1))
+    stop("each row must have exactly one of lE, lU equal to 1")
+  if (anyNA(df[df[, 'lE'] == 1, 'y_t']))
+    stop("y_t is missing in at least one employed row")
+  if (is.unsorted(order(df[, 'id'], df[, 't'])))
+    stop("df must be sorted by id, then t")
+  if (anyDuplicated(df[, c('id', 't'), drop = FALSE]))
+    stop("there are duplicate (id, t) rows")
+  same_person = diff(df[, 'id']) == 0
+  if (any(diff(df[, 't'])[same_person] != 1))
+    stop("t must increase by exactly 1 within each person (no gaps)")
+  if (any(table(df[, 'id']) < 2))
+    stop("every person needs at least 2 rows")
+  if (sum(df[, 'lE']) == 0 || sum(df[, 'lU']) == 0)
+    stop("the dataset as a whole needs at least one employed row and one unemployed row ",
+         "(not every person needs both)")
+  message("df looks OK: ", length(unique(df[, 'id'])), " people, ", nrow(df), " rows, ",
+          sum(df[, 'lU']), " unemployed rows")
+  invisible(TRUE)
+}
+```
+
+```{r EM-update}
+EM_update = function(tol = 1e-6,
+                     iter = 0,
+                     ll_change = Inf,
+                     max_iter = 50,
+                     B_E = 0.02,
+                     B_U = -0.1,
+                     Q_E = 0.04,
+                     Q_U = 0.09,
+                     R = 0.05,
+                     F_0 = 0.93,
+                     Q_0 = 0.2,
+                     # initial state variance
+                     M_0
+                     
+                     = matrix(c(Q_0, 0, 0, 0), nrow = 2, byrow = TRUE),
+                     F_mat_0 = matrix(data = c(F_0, 0, 1, 0),
+                                      byrow = TRUE,
+                                      nrow = 2),
+                     zeta_0 = matrix(data = c(0, 0), ncol = 1),
+                     # initial state guess
+                     df) {
+  # check the data matrix 
+  check_df(df)
+    # split the data into one matrix per person, once
+  df_by_id = lapply(unique(df[, 'id']), function(i) df[df[, 'id'] == i, , drop = FALSE])
+
+  # create placeholder for the log-likelihood changes between iterations 
+  ll_path = list()
+  
+  # compute log-likelihood with initial parameter guesses
+  ll_old = sum(sapply(df_by_id, function(d)
+    EM_update_log_likelihood(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d)))
+  
+  # begin loop
+  while (ll_change > tol && iter < max_iter) {
+    iter = iter + 1
+
+    # run kalman smoother with current parameter guesses on each individual
+    ks_by_id = lapply(
+      X = df_by_id,
+      FUN = function(d) {
+        kalman_smoother(
+          F_mat = F_mat_0,
+          zeta_0 = zeta_0,
+          B_E = B_E,
+          B_U = B_U,
+          Q_E = Q_E,
+          Q_U = Q_U,
+          M_0 = M_0,
+          R = R,
+          df = d
+        )
+      }
+    )
+    
+    # flatten 
+    ks = unlist(ks_by_id, recursive = FALSE)
+    
+    # update the new parameters using the smoothed states
+    
+    ## F_mat
+    F_mat_new = EM_update_Fmat(
+      ks = ks,
+      B_E = B_E,
+      B_U,
+      Q_E = Q_E,
+      Q_U = Q_U,
+      lE = df[,'lE'] == 1,
+      lU = df[,'lU'] == 1
+    )
+    
+    # B^E, B^U
+    B_new = EM_update_B(ks = ks, F_mat_new = F_mat_new, lE = df[,'lE'] == 1,
+      lU = df[,'lU'] == 1)
+    
+    # Q^E, Q^U
+    Q_new = EM_update_Q(
+      ks = ks,
+      lE = df[,'lE'] == 1,
+      lU = df[,'lU'] == 1,
+      F_mat = F_mat_new,
+      B_E = B_new$B_E_new,
+      B_U = B_new$B_U_new
+    )
+    
+    # R 
+    R_new = EM_update_R(y = df[,'y_t'], ks = ks, lE = df[,'lE'] == 1)
+    
+    # Q_0 
+    Q_0_new = mean(sapply(ks_by_id, EM_update_Q0))
+
+    # overwrite the old parameters with the new ones
+    F_mat_0 = F_mat_new
+    B_E = B_new$B_E_new
+    B_U = B_new$B_U_new
+    Q_E = Q_new$Q_E_new
+    Q_U = Q_new$Q_U_new
+    R = R_new
+    Q_0 = Q_0_new
+    M_0 = matrix(c(Q_0, 0, 0, 0), nrow = 2, byrow = TRUE)
+    
+    # store the log-likelihood from the new parameters
+    ll_new = sum(sapply(unique(df[, 'id']), function(i)
+  EM_update_log_likelihood(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R,
+                           df[df[, 'id'] == i, , drop = FALSE])))
+    ll_change = ll_new - ll_old
+    ll_path[[iter]] = as.numeric(ll_change)
+    ll_old = ll_new
+  }
+  
+  return(list(
+    parameters = list(
+      F_mat = F_mat_0,
+      B_E = B_E,
+      B_U = B_U,
+      Q_E = Q_E,
+      Q_U = Q_U,
+      R = R,
+      Q_0 = Q_0
+    ), 
+    state = ks, 
+    quality_checks = list(
+      ll_path = ll_path
+    )
+  ))
+}
+
+start = Sys.time()
+result = EM_update(df = df)
+print(difftime(Sys.time(), start))
+
+
+plot(
+  x = 1:length(result$quality_checks$ll_path),
+  y = unlist(result$quality_checks$ll_path),
+  ylab = 'changes to log-likelihood', 
+  xlab = 'iterations'
+)
+```
 
 
 

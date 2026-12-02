@@ -4894,11 +4894,22 @@ window.Quarto = {
   <li><a href="#scoring-the-square-of-the-transition-residual-during-employment-with-log-likelihood" id="toc-scoring-the-square-of-the-transition-residual-during-employment-with-log-likelihood" class="nav-link" data-scroll-target="#scoring-the-square-of-the-transition-residual-during-employment-with-log-likelihood"><span class="header-section-number">7.5</span> Scoring the square of the transition residual during employment with log-likelihood</a></li>
   <li><a href="#the-combined-objective-function" id="toc-the-combined-objective-function" class="nav-link" data-scroll-target="#the-combined-objective-function"><span class="header-section-number">7.6</span> The combined objective function</a></li>
   <li><a href="#updating-the-persistence-parameter-widehat-f" id="toc-updating-the-persistence-parameter-widehat-f" class="nav-link" data-scroll-target="#updating-the-persistence-parameter-widehat-f"><span class="header-section-number">7.7</span> Updating the persistence parameter <span class="math inline">\(\widehat F\)</span></a></li>
-  <li><a href="#updating-variance-parameters-widehatqu-widehat-qe" id="toc-updating-variance-parameters-widehatqu-widehat-qe" class="nav-link" data-scroll-target="#updating-variance-parameters-widehatqu-widehat-qe"><span class="header-section-number">7.8</span> Updating variance parameters: <span class="math inline">\(\widehat{Q}^U, \widehat Q^E\)</span></a></li>
-  <li><a href="#updating-intercept-parameters-widehatbu-widehat-be" id="toc-updating-intercept-parameters-widehatbu-widehat-be" class="nav-link" data-scroll-target="#updating-intercept-parameters-widehatbu-widehat-be"><span class="header-section-number">7.9</span> Updating intercept parameters: <span class="math inline">\(\widehat{B}^U, \widehat B^E\)</span></a></li>
-  <li><a href="#the-recipe" id="toc-the-recipe" class="nav-link" data-scroll-target="#the-recipe"><span class="header-section-number">7.10</span> The recipe</a></li>
+  <li><a href="#updating-intercept-parameters-widehatbu-widehat-be" id="toc-updating-intercept-parameters-widehatbu-widehat-be" class="nav-link" data-scroll-target="#updating-intercept-parameters-widehatbu-widehat-be"><span class="header-section-number">7.8</span> Updating intercept parameters: <span class="math inline">\(\widehat{B}^U, \widehat B^E\)</span></a></li>
+  <li><a href="#updating-variance-parameters-widehatqu-widehat-qe" id="toc-updating-variance-parameters-widehatqu-widehat-qe" class="nav-link" data-scroll-target="#updating-variance-parameters-widehatqu-widehat-qe"><span class="header-section-number">7.9</span> Updating variance parameters: <span class="math inline">\(\widehat{Q}^U, \widehat Q^E\)</span></a></li>
+  <li><a href="#updating-the-measurement-variance-parameter-r" id="toc-updating-the-measurement-variance-parameter-r" class="nav-link" data-scroll-target="#updating-the-measurement-variance-parameter-r"><span class="header-section-number">7.10</span> Updating the measurement variance parameter <span class="math inline">\(R\)</span></a></li>
+  <li><a href="#updating-the-state-variance-q_0" id="toc-updating-the-state-variance-q_0" class="nav-link" data-scroll-target="#updating-the-state-variance-q_0"><span class="header-section-number">7.11</span> Updating the state variance, <span class="math inline">\(Q_0\)</span></a></li>
+  <li><a href="#the-recipe" id="toc-the-recipe" class="nav-link" data-scroll-target="#the-recipe"><span class="header-section-number">7.12</span> The recipe</a></li>
   </ul></li>
-  <li><a href="#coding-the-em" id="toc-coding-the-em" class="nav-link" data-scroll-target="#coding-the-em"><span class="header-section-number">8</span> Coding the EM</a></li>
+  <li><a href="#coding-the-em" id="toc-coding-the-em" class="nav-link" data-scroll-target="#coding-the-em"><span class="header-section-number">8</span> Coding the EM</a>
+  <ul class="collapse">
+  <li><a href="#persistence-f" id="toc-persistence-f" class="nav-link" data-scroll-target="#persistence-f"><span class="header-section-number">8.1</span> Persistence, <span class="math inline">\(F\)</span></a></li>
+  <li><a href="#employment-specific-intercepts-be-bu" id="toc-employment-specific-intercepts-be-bu" class="nav-link" data-scroll-target="#employment-specific-intercepts-be-bu"><span class="header-section-number">8.2</span> Employment-specific intercepts <span class="math inline">\(B^E, B^U\)</span></a></li>
+  <li><a href="#employment-specific-persistent-income-variances-qe-qu" id="toc-employment-specific-persistent-income-variances-qe-qu" class="nav-link" data-scroll-target="#employment-specific-persistent-income-variances-qe-qu"><span class="header-section-number">8.3</span> Employment-specific persistent income variances <span class="math inline">\(Q^E, Q^U\)</span></a></li>
+  <li><a href="#measurement-variance-r" id="toc-measurement-variance-r" class="nav-link" data-scroll-target="#measurement-variance-r"><span class="header-section-number">8.4</span> Measurement variance <span class="math inline">\(R\)</span></a></li>
+  <li><a href="#initial-state-variance-q_0" id="toc-initial-state-variance-q_0" class="nav-link" data-scroll-target="#initial-state-variance-q_0"><span class="header-section-number">8.5</span> Initial state variance <span class="math inline">\(Q_0\)</span></a></li>
+  <li><a href="#log-likelihood-scoring" id="toc-log-likelihood-scoring" class="nav-link" data-scroll-target="#log-likelihood-scoring"><span class="header-section-number">8.6</span> Log-likelihood scoring</a></li>
+  <li><a href="#iterative-umbrella-while-loop" id="toc-iterative-umbrella-while-loop" class="nav-link" data-scroll-target="#iterative-umbrella-while-loop"><span class="header-section-number">8.7</span> Iterative umbrella while loop</a></li>
+  </ul></li>
   </ul>
 </nav>
 </div>
@@ -5171,7 +5182,7 @@ z_{i, t-1} &amp;= z_{i,t-1}
 <p><span class="math display">\[
 y_{it} = H(l_{i,t}) \zeta_{it} + l_{E,it}\omega_{it}
 \]</span></p>
-<p>where</p>
+<p>where <span class="math inline">\(\omega_{it} \sim N(0, R)\)</span> and R is the variance of temporary earnings shocks.</p>
 <p><span class="math display">\[
 H = \begin{bmatrix} l_{E,it} &amp; 0 \end{bmatrix}
 \]</span></p>
@@ -5240,7 +5251,7 @@ M_{i,t|t} = M_{i,t|t-1} - K_{i,t} H(l_{i,t}) M_{i,t|t-1}
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list=</span><span class="fu">setdiff</span>(<span class="fu">ls</span>(), <span class="st">&#39;df&#39;</span>))</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>F_mat <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="fl">0.93</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">byrow =</span> T, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>F_mat <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="fl">0.93</span>, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">byrow =</span> <span class="cn">TRUE</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>zeta_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="co"># initial state guess</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>M_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.2</span>,<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> T)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>R <span class="ot">=</span> .<span class="dv">05</span></span>
@@ -5274,9 +5285,9 @@ M_{i,t|t} = M_{i,t|t-1} - K_{i,t} H(l_{i,t}) M_{i,t|t-1}
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="co"># store Q depending on employment status</span></span>
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    Q <span class="ot">=</span> <span class="cf">if</span> (employ)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>      <span class="fu">matrix</span>(<span class="fu">c</span>(Q_E, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> T)</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>      <span class="fu">matrix</span>(<span class="fu">c</span>(Q_E, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span></span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>      <span class="fu">matrix</span>(<span class="fu">c</span>(Q_U, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> T)</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>      <span class="fu">matrix</span>(<span class="fu">c</span>(Q_U, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># 1) generate a priori estimate (from process equation)</span></span>
 <span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    zeta_minus <span class="ot">=</span> F_mat <span class="sc">%*%</span> zeta_0 <span class="sc">+</span> B</span>
@@ -5562,8 +5573,8 @@ e_{it}^s e_{it}^{s&#39;} = (\zeta_{it} - \hat{\zeta}_{i,t|t} - J_{it} \zeta_{i,t
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">caption =</span> <span class="st">&#39;Fake dataset&#39;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-e15b749a5f047ac168d0" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-e15b749a5f047ac168d0">{"x":{"filter":"none","vertical":false,"caption":"<caption>Fake dataset<\/caption>","data":[[1,2,3,4,5],[1,1,0,1,1],[0,0,1,0,0],[0.25,0.42,null,0.1,0.3]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>t<\/th>\n      <th>lE<\/th>\n      <th>lU<\/th>\n      <th>y_t<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[0,1,2,3]},{"name":"t","targets":0},{"name":"lE","targets":1},{"name":"lU","targets":2},{"name":"y_t","targets":3}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-338ed2d0ce58f290dcb9" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-338ed2d0ce58f290dcb9">{"x":{"filter":"none","vertical":false,"caption":"<caption>Fake dataset<\/caption>","data":[[1,2,3,4,5],[1,1,0,1,1],[0,0,1,0,0],[0.25,0.42,null,0.1,0.3]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>t<\/th>\n      <th>lE<\/th>\n      <th>lU<\/th>\n      <th>y_t<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[0,1,2,3]},{"name":"t","targets":0},{"name":"lE","targets":1},{"name":"lU","targets":2},{"name":"y_t","targets":3}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>The purpose of the paper is to estimate the persistent income component of the individual using the observed and unobserved periods.</p>
@@ -5906,7 +5917,7 @@ Note
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Recall that the conditional normal conditional density function is:</p>
+<p>Recall that the conditional normal density function is:</p>
 <p><span class="math display">\[
 f_{Y|X}(y|x) = \frac{1}{\sqrt{2 \pi \sigma^2_{Y|X}}} \exp( - \frac{(y - \mu_{Y|X})^2}{2 \sigma^2_{Y|X}})
 \]</span></p>
@@ -6027,7 +6038,7 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^E z_{i,t-1}
 -\frac{1}{2Q^U}\frac{\partial S_U(F,B^U)}{\partial F}
 =
 \frac{1}{Q^U}
-\sum_{(i,t)\in\mathcal U}
+\sum_{(i,t)\in  U}
 \mathbb E_k\!\left[
 z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
 \right].
@@ -6039,13 +6050,13 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
     F\left[
       \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[z_{i,t-1}^2]
       +
-        \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[z_{i,t-1}^2]
+        \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[z_{i,t-1}^2]
       \right]
     ={}&amp;
       \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}
     \mathbb E_k[(z_{it}-B^E)z_{i,t-1}]\\
     &amp;+
-      \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}
+      \frac{1}{Q^U}\sum_{(i,t)\in U}
     \mathbb E_k[(z_{it}-B^U)z_{i,t-1}].
     \end{aligned}
 \]</span></p>
@@ -6057,20 +6068,48 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
       \frac{
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[(z_{it}-B^E)z_{i,t-1}]
         +
-          \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[(z_{it}-B^U)z_{i,t-1}]
+          \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[(z_{it}-B^U)z_{i,t-1}]
       }{
         \frac{1}{Q^E}\sum_{(i,t)\in\mathcal E}\mathbb E_k[z_{i,t-1}^2]
         +
-          \frac{1}{Q^U}\sum_{(i,t)\in\mathcal U}\mathbb E_k[z_{i,t-1}^2]
+          \frac{1}{Q^U}\sum_{(i,t)\in U}\mathbb E_k[z_{i,t-1}^2]
       }
       \\
-\boxed{= \frac{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^E \hat{z}_{i,t-1}) + \frac{1}{Q^U} \sum_{(i,t) \in U} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^U \hat{z}_{i,t-1})}{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} (M_{it}[2,2]) + \hat{z}_{i,t-1}^2) + \frac{1}{Q^U} \sum_{(i,t) \in U}(M_{i,t}[2,2]) + \hat{z}_{i,t-1}^2)}}.
+\boxed{= \frac{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^E \hat{z}_{i,t-1}) + \frac{1}{Q^U} \sum_{(i,t) \in U} ((M_{i,t}[1,2] + \hat{z}_{it} \hat{z}_{i,t-1}) - B^U \hat{z}_{i,t-1})}{\frac{1}{Q^E} \sum_{(i,t) \in \mathcal E} (M_{it}[2,2] + \hat{z}_{i,t-1}^2) + \frac{1}{Q^U} \sum_{(i,t) \in U}(M_{i,t}[2,2] + \hat{z}_{i,t-1}^2)}}.
 \]</span></p>
 </div>
 <p>This gives the best unconstrained <span class="math inline">\(F\)</span> for fixed intercepts and variances, provided the denominator is positive.</p>
 </section>
-<section id="updating-variance-parameters-widehatqu-widehat-qe" class="level3" data-number="7.8">
-<h3 data-number="7.8" class="anchored" data-anchor-id="updating-variance-parameters-widehatqu-widehat-qe"><span class="header-section-number">7.8</span> Updating variance parameters: <span class="math inline">\(\widehat{Q}^U, \widehat Q^E\)</span></h3>
+<section id="updating-intercept-parameters-widehatbu-widehat-be" class="level3" data-number="7.8">
+<h3 data-number="7.8" class="anchored" data-anchor-id="updating-intercept-parameters-widehatbu-widehat-be"><span class="header-section-number">7.8</span> Updating intercept parameters: <span class="math inline">\(\widehat{B}^U, \widehat B^E\)</span></h3>
+<p>Then we can solve for <span class="math inline">\(B^U\)</span> in the same way.</p>
+<div style="overflow-x: auto; overflow-y: hidden;">
+<p><span class="math display">\[
+\begin{aligned}
+\frac{\partial}{\partial B^U}
+\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right] &amp;= \frac{\partial}{\partial B^U} \left[ -\frac{\sum_{(i,t) \in U}E_k[(z_{it} - F z_{i,t-1} - B^U)^2]}{2 Q^U} \right] \\
+&amp;=\frac{\partial}{\partial B^U}\left[ - \frac{1}{2 Q^U} \sum_{(i,t) \in U} (E_k[z_{it}^2] - 2FE_k[z_{it} z_{i,t-1}]- 2 B^U E_k[z_{it}] + 2B^U F E_k[z_{i,t-1}] + F^2 E_k[z_{i,t-1}^2 ] + (B^U)^2)  \right]\\
+&amp;= - \frac{1}{2 Q^U} \sum_{(i,t) \in U}(-2 E_k[z_{it}] + 2FE_k [z_{i,t-1}] + 2 B^U) \\
+&amp;= - \frac{1}{ Q^U} \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}] + B^U) \\
+&amp;= - \frac{1}{ Q^U}\left[ \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}])\right] - \frac{N_U B^U}{Q^U} \\
+\end{aligned}
+\]</span></p>
+</div>
+<p>Now set this equal to 0</p>
+<p><span class="math display">\[
+\begin{aligned}
+\sum_{(i,t) \in U}(E_k[z_{it}] - FE_k [z_{i,t-1}]) &amp;= N_U B^U \\
+\sum_{(i,t) \in U} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T}) &amp;= N_U B^U \\
+\boxed{\widehat{B}^U(F) = \frac{1}{N_U} \sum_{(i,t) \in U} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
+\end{aligned}
+\]</span></p>
+<p>The employed-specific version is</p>
+<p><span class="math display">\[
+\boxed{\widehat{B}^E(F) = \frac{1}{N_E} \sum_{(i,t) \in \mathcal E} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
+\]</span></p>
+</section>
+<section id="updating-variance-parameters-widehatqu-widehat-qe" class="level3" data-number="7.9">
+<h3 data-number="7.9" class="anchored" data-anchor-id="updating-variance-parameters-widehatqu-widehat-qe"><span class="header-section-number">7.9</span> Updating variance parameters: <span class="math inline">\(\widehat{Q}^U, \widehat Q^E\)</span></h3>
 <p>To update the employment status-specific parameters differentiate the summed expectation of log-likelihoods during unemployment expression with respect to <span class="math inline">\(Q^U\)</span>, set it equal to zero and multiply through by <span class="math inline">\(2(Q^U)^2\)</span>. You get</p>
 <div style="overflow-x: auto; overflow-y: hidden;">
 <p><span class="math display">\[
@@ -6091,40 +6130,85 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
 \mathbb E_k[(r^E_{it})^2]}.
 \]</span></p>
 </section>
-<section id="updating-intercept-parameters-widehatbu-widehat-be" class="level3" data-number="7.9">
-<h3 data-number="7.9" class="anchored" data-anchor-id="updating-intercept-parameters-widehatbu-widehat-be"><span class="header-section-number">7.9</span> Updating intercept parameters: <span class="math inline">\(\widehat{B}^U, \widehat B^E\)</span></h3>
-<p>Then we can solve for <span class="math inline">\(B^U\)</span> in the same way.</p>
+<section id="updating-the-measurement-variance-parameter-r" class="level3" data-number="7.10">
+<h3 data-number="7.10" class="anchored" data-anchor-id="updating-the-measurement-variance-parameter-r"><span class="header-section-number">7.10</span> Updating the measurement variance parameter <span class="math inline">\(R\)</span></h3>
+<p>Similar approach for <span class="math inline">\(R\)</span> but we need to work with a measurement residual, not the transition one. The measurement residual residual, and its expectation are defined as:</p>
 <div style="overflow-x: auto; overflow-y: hidden;">
 <p><span class="math display">\[
-\begin{aligned}
-\frac{\partial}{\partial B^U}
-\left[-\frac{N_U}{2}\ln(2\pi Q^U)-\frac{S_U}{2Q^U}\right] &amp;= -\frac{\sum_{(i,t \in U)}(E_k[(z_{it} - F z_{i,t-1} - B^U)^2]}{2 Q^U} \\
-&amp;=\frac{\partial}{\partial B^U}\left[ - \frac{1}{2 Q^U} \sum_{(i,t) \in U}E_k[z_{it}^2] - 2FE_k[z_{it} z_{i,t-1}]- 2 B^U E_k[z_{it}] + 2B^U F E_k[z_{i,t-1}] + F^2 E_k[z_{i,t-1}^2 ] + (B^U)^2  \right]\\
-&amp;= - \frac{1}{2 Q^U} \sum_{(i,t) \in U}(-2 E_k[z_{it}] + 2FE_k [z_{i,t-1}] + 2 B^U) \\
-&amp;= - \frac{1}{ Q^U} \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}] + B^U) \\
-&amp;= - \frac{1}{ Q^U}\left[ \sum_{(i,t) \in U}(- E_k[z_{it}] + FE_k [z_{i,t-1}])\right] + \frac{N_U B^U}{Q^U} \\
-\end{aligned}
+\mathbb E_k[(y_{it} - z_{it})^2] = (y_{it} - \hat z_{it|T})^2 + M_{it|T}[1,1]
 \]</span></p>
 </div>
-<p>Now set this equal to 0</p>
+<p>The log-density of one employed observation</p>
+<div style="overflow-x: auto; overflow-y: hidden;">
 <p><span class="math display">\[
-\begin{aligned}
-\sum_{(i,t) \in U}(E_k[z_{it}] - FE_k [z_{i,t-1}]) &amp;= N_U B^U \\
-\sum_{(i,t) \in U} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T}) &amp;= N_U B^U \\
-\boxed{\widehat{B}^U(F) = \frac{1}{N_U} \sum_{(i,t) \in U} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
-\end{aligned}
+\ln f(y_{it}\mid z_{it}; R) = -\tfrac12 \ln(2\pi R) - \frac{(y_{it} - z_{it})^2}{2R}
 \]</span></p>
-<p>The employed-specific version is</p>
+</div>
+<p>If we sum the expected log-density over employed periods</p>
+<div style="overflow-x: auto; overflow-y: hidden;">
 <p><span class="math display">\[
-\boxed{\widehat{B}^E(F) = \frac{1}{N_E} \sum_{(i,t) \in \mathcal E} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
+\ell_{\mathrm{meas}} = -\frac{N_E}{2}\ln(2\pi R) - \frac{S_R}{2R},
+\qquad S_R = \sum_{(i,t)\in\mathcal E}\mathbb E_k[(y_{it} - z_{it})^2]
+\]</span></p>
+</div>
+<p>and differentiate and set to zero, we find:</p>
+<div style="overflow-x: auto; overflow-y: hidden;">
+<p><span class="math display">\[
+\frac{\partial \ell_{\mathrm{meas}}}{\partial R} = -\frac{N_E}{2R} + \frac{S_R}{2R^2} = 0
+\quad\Longrightarrow\quad
+\boxed{\widehat R = \frac{1}{N_E}\sum_{(i,t)\in\mathcal E}
+\left[(y_{it} - \hat z_{it|T})^2 + M_{it|T}[1,1]\right]}
+\]</span></p>
+</div>
+</section>
+<section id="updating-the-state-variance-q_0" class="level3" data-number="7.11">
+<h3 data-number="7.11" class="anchored" data-anchor-id="updating-the-state-variance-q_0"><span class="header-section-number">7.11</span> Updating the state variance, <span class="math inline">\(Q_0\)</span></h3>
+<p>Each person’s initial persistent earnings is a draw from a normal with mean zero and variance <span class="math inline">\(Q_0\)</span>.</p>
+<p><span class="math display">\[
+z_{i0} \sim N(0, Q_0)
+\]</span></p>
+<p>We can store the log-density of one person’s draw. This is the normal density:</p>
+<div style="overflow-x: auto; overflow-y: hidden;">
+<p><span class="math display">\[
+f(z_{i0}; Q_0) = \frac{1}{\sqrt{2\pi Q_0}}\exp\!\left(-\frac{z_{i0}^2}{2Q_0}\right)
+\quad\Longrightarrow\quad
+\ln f(z_{i0}; Q_0) = -\tfrac12\ln(2\pi Q_0) - \frac{z_{i0}^2}{2Q_0}
+\]</span></p>
+</div>
+<p>Then, as with the other parameters, we take the expectation, because <span class="math inline">\(z_0\)</span> is not observed. Only <span class="math inline">\(z_0^2\)</span> is random.</p>
+<p><span class="math display">\[
+\mathbb E_k[z_{i0}^2] = \operatorname{Var}_k(z_{i0}) + \mathbb E_k[z_{i0}]^2
+= M_{i,1|T}[2,2] + \hat z_{i,0|T}^2
+\]</span></p>
+<p>Add up over the N people. Writing <span class="math inline">\(S_0\)</span> for the sum of the expected squares:</p>
+<p><span class="math display">\[
+\ell_0 = -\frac{N}{2}\ln(2\pi Q_0) - \frac{S_0}{2Q_0},
+\qquad
+S_0 = \sum_{i=1}^{N}\mathbb E_k[z_{i0}^2]
+\]</span></p>
+<p>Differentiate with respect to <span class="math inline">\(Q_0\)</span> and set to zero.</p>
+<p><span class="math display">\[
+\frac{\partial \ell_0}{\partial Q_0} = -\frac{N}{2Q_0} + \frac{S_0}{2Q_0^2} = 0
+\]</span></p>
+<p>Multiply through by <span class="math inline">\(2 Q_0^2\)</span>:</p>
+<p><span class="math display">\[
+-N Q_0 + S_0 = 0
+\quad\Longrightarrow\quad
+\widehat Q_0 = \frac{S_0}{N}
+\]</span></p>
+<p>provides us with:</p>
+<p><span class="math display">\[
+\boxed{\widehat Q_0 = \frac{1}{N}\sum_{i=1}^{N}\left[\hat z_{i,0|T}^2 + M_{i,1|T}[2,2]\right]}
 \]</span></p>
 </section>
-<section id="the-recipe" class="level3" data-number="7.10">
-<h3 data-number="7.10" class="anchored" data-anchor-id="the-recipe"><span class="header-section-number">7.10</span> The recipe</h3>
-<ol type="1">
-<li>Try a value of <span class="math inline">\(F\)</span><br>
+<section id="the-recipe" class="level3" data-number="7.12">
+<h3 data-number="7.12" class="anchored" data-anchor-id="the-recipe"><span class="header-section-number">7.12</span> The recipe</h3>
+<ol start="0" type="1">
+<li>Initialize parameters and implement kalman smoother<br>
 </li>
-<li>Compute the best intercepts <span class="math inline">\(B^U\)</span> and <span class="math inline">\(B^E\)</span> for that trial <span class="math inline">\(F\)</span>.<br>
+<li>Update F using the closed-form derivation<br>
+</li>
+<li>Compute the best intercepts <span class="math inline">\(B^U\)</span> and <span class="math inline">\(B^E\)</span> for that <span class="math inline">\(F\)</span>.<br>
 </li>
 <li>Compute the trial variances. Given that <span class="math inline">\(F\)</span> and those intercepts, compute <span class="math inline">\(Q^U\)</span> and <span class="math inline">\(Q^E\)</span> from each group’s average expected squared residual. Use them to score the trial <span class="math inline">\(F\)</span><br>
 </li>
@@ -6136,20 +6220,402 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^U z_{i,t-1}
 </section>
 <section id="coding-the-em" class="level2" data-number="8">
 <h2 data-number="8" class="anchored" data-anchor-id="coding-the-em"><span class="header-section-number">8</span> Coding the EM</h2>
+<section id="persistence-f" class="level3" data-number="8.1">
+<h3 data-number="8.1" class="anchored" data-anchor-id="persistence-f"><span class="header-section-number">8.1</span> Persistence, <span class="math inline">\(F\)</span></h3>
 <div class="cell">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># update_Fmat = function(ks, Q_E, B_E, Q_U, B_U) {</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co">#   (1/Q_E) </span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="co"># }</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co"># </span></span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co"># get_em = function(ks, F_mat, R,B_E, B_U, Q_E, Q_U, M_0, R ) {</span></span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">#   </span></span>
-<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">#   # first</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="co">#   </span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="co"># }</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>EM_update_Fmat <span class="ot">=</span> <span class="cf">function</span>(ks, B_E, B_U, Q_E, Q_U, lE, lU) {</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Numerator</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="do">## employed worker-periods term</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>  F_mat_new <span class="ot">=</span> ((<span class="dv">1</span> <span class="sc">/</span> Q_E) <span class="sc">*</span> (<span class="fu">sum</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> ks[lE],</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>      x<span class="sc">$</span>M_smooth[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>  )) <span class="sc">+</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a>      <span class="at">X =</span> ks[lE],</span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a>      <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a>        x<span class="sc">$</span>zeta_smooth[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">*</span> x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">-</span></span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a>      <span class="at">X =</span> ks[lE],</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a>      <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a>        x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>] <span class="sc">*</span> B_E</span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a>    )))) <span class="sc">+</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a>    <span class="do">## unemployed worker-periods term</span></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a>    (<span class="dv">1</span> <span class="sc">/</span> Q_U) <span class="sc">*</span> (<span class="fu">sum</span>(<span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a>      <span class="at">X =</span> ks[lU],</span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>      <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a>        x<span class="sc">$</span>M_smooth[<span class="dv">1</span>, <span class="dv">2</span>]</span>
+<span id="cb5-27"><a href="#cb5-27" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb5-28"><a href="#cb5-28" aria-hidden="true" tabindex="-1"></a>    )) <span class="sc">+</span></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a>      <span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a>        <span class="at">X =</span> ks[lU],</span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a>        <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>          x<span class="sc">$</span>zeta_smooth[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">*</span> x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>]</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>      )) <span class="sc">-</span></span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a>      <span class="fu">unlist</span>(<span class="fu">lapply</span>(</span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>        <span class="at">X =</span> ks[lU],</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>        <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>          x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>] <span class="sc">*</span> B_U</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>      ))))) <span class="sc">/</span></span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Denominator</span></span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>    (</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>      <span class="do">## Employed-worker term</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>      (<span class="dv">1</span> <span class="sc">/</span> Q_E) <span class="sc">*</span> (<span class="fu">sum</span>(<span class="fu">unlist</span>(</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>        <span class="fu">lapply</span>(</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a>          <span class="at">X =</span> ks[lE],</span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a>          <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>            x<span class="sc">$</span>M_smooth[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">+</span> (x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a>          }</span>
+<span id="cb5-50"><a href="#cb5-50" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb5-51"><a href="#cb5-51" aria-hidden="true" tabindex="-1"></a>      )))  <span class="sc">+</span></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a>        <span class="do">## Unemployed-worker term</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a>        (<span class="dv">1</span> <span class="sc">/</span> Q_U) <span class="sc">*</span> (<span class="fu">sum</span>(<span class="fu">unlist</span>(</span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a>          <span class="fu">lapply</span>(</span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a>            <span class="at">X =</span> ks[lU],</span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>            <span class="at">FUN =</span> <span class="cf">function</span>(x) {</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>              x<span class="sc">$</span>M_smooth[<span class="dv">2</span>, <span class="dv">2</span>] <span class="sc">+</span> (x<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a>            }</span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>          )</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a>        )))</span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>  F_mat_new <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(F_mat_new, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">byrow =</span> <span class="cn">TRUE</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
+</section>
+<section id="employment-specific-intercepts-be-bu" class="level3" data-number="8.2">
+<h3 data-number="8.2" class="anchored" data-anchor-id="employment-specific-intercepts-be-bu"><span class="header-section-number">8.2</span> Employment-specific intercepts <span class="math inline">\(B^E, B^U\)</span></h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>EM_update_B <span class="ot">=</span> <span class="cf">function</span>(F_mat_new, ks, lE, lU) {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  zeta_smooth <span class="ot">=</span> <span class="fu">sapply</span>(</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">X =</span> ks, </span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">FUN =</span> <span class="cf">function</span>(x)</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>      x<span class="sc">$</span>zeta_smooth</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  B_E_new <span class="ot">=</span> <span class="fu">sum</span>(zeta_smooth[<span class="dv">1</span>, ][lE] <span class="sc">-</span> F_mat_new[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>zeta_smooth[<span class="dv">2</span>,][lE]) <span class="sc">/</span> <span class="fu">sum</span>(lE)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>  B_U_new <span class="ot">=</span> <span class="fu">sum</span>(zeta_smooth[<span class="dv">1</span>, ][lU] <span class="sc">-</span> F_mat_new[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>zeta_smooth[<span class="dv">2</span>,][lU]) <span class="sc">/</span> <span class="fu">sum</span>(lU)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">B_E_new =</span> B_E_new, <span class="at">B_U_new =</span> B_U_new))</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="employment-specific-persistent-income-variances-qe-qu" class="level3" data-number="8.3">
+<h3 data-number="8.3" class="anchored" data-anchor-id="employment-specific-persistent-income-variances-qe-qu"><span class="header-section-number">8.3</span> Employment-specific persistent income variances <span class="math inline">\(Q^E, Q^U\)</span></h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>EM_update_Q <span class="ot">=</span> <span class="cf">function</span>(ks, lE, lU, F_mat, B_E, B_U) {</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="co"># store zetas</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  zeta <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>zeta_smooth)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  zeta_E <span class="ot">=</span> <span class="fu">as.matrix</span>(zeta[, <span class="fu">which</span>(lE)])</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  zeta_U <span class="ot">=</span> <span class="fu">as.matrix</span>(zeta[, <span class="fu">which</span>(lU)])</span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="co"># store covariance matrices </span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  m_11 <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>M_smooth[<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  m_12 <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>M_smooth[<span class="dv">1</span>,<span class="dv">2</span>])</span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  m_22 <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>M_smooth[<span class="dv">2</span>,<span class="dv">2</span>])</span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="co"># compute transition residual for employed-periods</span></span>
+<span id="cb7-14"><a href="#cb7-14" aria-hidden="true" tabindex="-1"></a>  r_E <span class="ot">=</span> (zeta_E[<span class="dv">1</span>,] <span class="sc">-</span> (F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>zeta_E[<span class="dv">2</span>,] <span class="sc">+</span> B_E))<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> m_11[<span class="fu">which</span>(lE)] <span class="sc">+</span> (F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>)<span class="sc">*</span>m_22[<span class="fu">which</span>(lE)] <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>m_12[<span class="fu">which</span>(lE)]</span>
+<span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-16"><a href="#cb7-16" aria-hidden="true" tabindex="-1"></a>  <span class="co"># compute transition residual for unemployed-periods</span></span>
+<span id="cb7-17"><a href="#cb7-17" aria-hidden="true" tabindex="-1"></a>  r_U <span class="ot">=</span> (zeta_U[<span class="dv">1</span>,] <span class="sc">-</span> (F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>zeta_U[<span class="dv">2</span>,] <span class="sc">+</span> B_U))<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> m_11[<span class="fu">which</span>(lU)] <span class="sc">+</span> (F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span>)<span class="sc">*</span>m_22[<span class="fu">which</span>(lU)] <span class="sc">-</span> <span class="dv">2</span> <span class="sc">*</span> F_mat[<span class="dv">1</span>,<span class="dv">1</span>]<span class="sc">*</span>m_12[<span class="fu">which</span>(lU)]</span>
+<span id="cb7-18"><a href="#cb7-18" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-19"><a href="#cb7-19" aria-hidden="true" tabindex="-1"></a>  <span class="co"># compute employed variance </span></span>
+<span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>  Q_E_new <span class="ot">=</span> (<span class="dv">1</span><span class="sc">/</span><span class="fu">sum</span>(lE)) <span class="sc">*</span> <span class="fu">sum</span>(r_E)</span>
+<span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># compute unemployed variance</span></span>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  Q_U_new <span class="ot">=</span> (<span class="dv">1</span><span class="sc">/</span><span class="fu">sum</span>(lU)) <span class="sc">*</span> <span class="fu">sum</span>(r_U)</span>
+<span id="cb7-24"><a href="#cb7-24" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb7-25"><a href="#cb7-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(<span class="at">Q_U_new =</span> Q_U_new, <span class="at">Q_E_new =</span> Q_E_new))</span>
+<span id="cb7-26"><a href="#cb7-26" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="measurement-variance-r" class="level3" data-number="8.4">
+<h3 data-number="8.4" class="anchored" data-anchor-id="measurement-variance-r"><span class="header-section-number">8.4</span> Measurement variance <span class="math inline">\(R\)</span></h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>EM_update_R <span class="ot">=</span> <span class="cf">function</span>(y, ks, lE) {</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  z_it <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>zeta_smooth)[<span class="dv">1</span>,]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  m_11 <span class="ot">=</span> <span class="fu">sapply</span>(<span class="at">X =</span> ks, <span class="at">FUN =</span> <span class="cf">function</span>(x) x<span class="sc">$</span>M_smooth[<span class="dv">1</span>,<span class="dv">1</span>])</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>  R_new <span class="ot">=</span> <span class="fu">sum</span>( (y[lE] <span class="sc">-</span> z_it[lE])<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> m_11[lE]) <span class="sc">/</span> <span class="fu">sum</span>(lE)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(R_new)</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="initial-state-variance-q_0" class="level3" data-number="8.5">
+<h3 data-number="8.5" class="anchored" data-anchor-id="initial-state-variance-q_0"><span class="header-section-number">8.5</span> Initial state variance <span class="math inline">\(Q_0\)</span></h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>EM_update_Q0 <span class="ot">=</span> <span class="cf">function</span>(ks) {</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  ks[[<span class="dv">1</span>]]<span class="sc">$</span>zeta_smooth[<span class="dv">2</span>, <span class="dv">1</span>]<span class="sc">^</span><span class="dv">2</span> <span class="sc">+</span> ks[[<span class="dv">1</span>]]<span class="sc">$</span>M_smooth[<span class="dv">2</span>, <span class="dv">2</span>]</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="log-likelihood-scoring" class="level3" data-number="8.6">
+<h3 data-number="8.6" class="anchored" data-anchor-id="log-likelihood-scoring"><span class="header-section-number">8.6</span> Log-likelihood scoring</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>EM_update_log_likelihood <span class="ot">=</span> <span class="cf">function</span>(F_mat, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, df) {</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  kf <span class="ot">=</span> <span class="fu">kalman_filter</span>(<span class="at">F_mat =</span> F_mat, <span class="at">B_E =</span> B_E, <span class="at">B_U =</span> B_U, <span class="at">Q_E =</span> Q_E, <span class="at">Q_U =</span> Q_U,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">zeta_0 =</span> zeta_0, <span class="at">M_0 =</span> M_0, <span class="at">R =</span> R, <span class="at">df =</span> df)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  ll <span class="ot">=</span> <span class="dv">0</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">nrow</span>(df)) {</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (df[i, <span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>) {</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>      v <span class="ot">=</span> df[i, <span class="st">&#39;y_t&#39;</span>] <span class="sc">-</span> kf[[i]]<span class="sc">$</span>zeta_minus[<span class="dv">1</span>, <span class="dv">1</span>]   <span class="co"># forecast error</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>      S <span class="ot">=</span> kf[[i]]<span class="sc">$</span>M_minus[<span class="dv">1</span>, <span class="dv">1</span>] <span class="sc">+</span> R                  <span class="co"># its variance</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>      ll <span class="ot">=</span> ll <span class="sc">-</span> <span class="fl">0.5</span> <span class="sc">*</span> (<span class="fu">log</span>(<span class="dv">2</span> <span class="sc">*</span> pi) <span class="sc">+</span> <span class="fu">log</span>(S) <span class="sc">+</span> v<span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> S)</span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb10-12"><a href="#cb10-12" aria-hidden="true" tabindex="-1"></a>  ll</span>
+<span id="cb10-13"><a href="#cb10-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="iterative-umbrella-while-loop" class="level3" data-number="8.7">
+<h3 data-number="8.7" class="anchored" data-anchor-id="iterative-umbrella-while-loop"><span class="header-section-number">8.7</span> Iterative umbrella while loop</h3>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">setdiff</span>(<span class="fu">ls</span>(), <span class="fu">c</span>(<span class="fu">ls</span>()[<span class="fu">grepl</span>(<span class="st">&#39;EM&#39;</span>, <span class="fu">ls</span>())], </span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>                          <span class="fu">ls</span>()[<span class="fu">grepl</span>(<span class="st">&#39;kalman&#39;</span>, <span class="fu">ls</span>())])))</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>B_E <span class="ot">=</span> <span class="fl">0.02</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>B_U <span class="ot">=</span> <span class="sc">-</span><span class="fl">0.1</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>Q_E <span class="ot">=</span> <span class="fl">0.04</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>Q_U <span class="ot">=</span> <span class="fl">0.09</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>R <span class="ot">=</span> <span class="fl">0.05</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>F_0 <span class="ot">=</span> <span class="fl">0.93</span></span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>Q_0 <span class="ot">=</span> <span class="fl">0.2</span> <span class="co"># initial state variance</span></span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>M_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">c</span>(Q_0, <span class="dv">0</span>, <span class="dv">0</span>,<span class="dv">0</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>F_mat_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(F_0, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="at">byrow =</span> <span class="cn">TRUE</span>, <span class="at">nrow =</span> <span class="dv">2</span>)</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>zeta_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">1</span>) <span class="co"># initial state guess</span></span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-14"><a href="#cb11-14" aria-hidden="true" tabindex="-1"></a>df <span class="ot">=</span> <span class="fu">cbind</span>(</span>
+<span id="cb11-15"><a href="#cb11-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">rep</span>(<span class="dv">1</span>, <span class="dv">5</span>),</span>
+<span id="cb11-16"><a href="#cb11-16" aria-hidden="true" tabindex="-1"></a>  <span class="at">t =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>, </span>
+<span id="cb11-17"><a href="#cb11-17" aria-hidden="true" tabindex="-1"></a>  <span class="at">lE =</span> <span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">1</span>),</span>
+<span id="cb11-18"><a href="#cb11-18" aria-hidden="true" tabindex="-1"></a>  <span class="at">lU =</span> <span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>,<span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">0</span>),</span>
+<span id="cb11-19"><a href="#cb11-19" aria-hidden="true" tabindex="-1"></a>  <span class="at">y_t =</span> <span class="fu">c</span>(.<span class="dv">25</span>, .<span class="dv">42</span>, <span class="cn">NA</span>, .<span class="dv">1</span>, .<span class="dv">3</span>)</span>
+<span id="cb11-20"><a href="#cb11-20" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>check_df <span class="ot">=</span> <span class="cf">function</span>(df) {</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  cols <span class="ot">=</span> <span class="fu">c</span>(<span class="st">&#39;id&#39;</span>, <span class="st">&#39;t&#39;</span>, <span class="st">&#39;lE&#39;</span>, <span class="st">&#39;lU&#39;</span>, <span class="st">&#39;y_t&#39;</span>)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">is.matrix</span>(df) <span class="sc">||</span> <span class="sc">!</span><span class="fu">is.numeric</span>(df))</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;df must be a numeric matrix (build it with cbind(), not data.frame())&quot;</span>)</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">all</span>(cols <span class="sc">%in%</span> <span class="fu">colnames</span>(df)))</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;df is missing column(s): &quot;</span>, <span class="fu">paste</span>(<span class="fu">setdiff</span>(cols, <span class="fu">colnames</span>(df)), <span class="at">collapse =</span> <span class="st">&quot;, &quot;</span>))</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(df[, <span class="fu">c</span>(<span class="st">&#39;id&#39;</span>, <span class="st">&#39;t&#39;</span>, <span class="st">&#39;lE&#39;</span>, <span class="st">&#39;lU&#39;</span>)]))</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;id, t, lE and lU must not contain missing values&quot;</span>)</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="sc">!</span><span class="fu">all</span>(df[, <span class="st">&#39;lE&#39;</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)) <span class="sc">||</span> <span class="sc">!</span><span class="fu">all</span>(df[, <span class="st">&#39;lU&#39;</span>] <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>)))</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;lE and lU must be 0 or 1&quot;</span>)</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(df[, <span class="st">&#39;lE&#39;</span>] <span class="sc">+</span> df[, <span class="st">&#39;lU&#39;</span>] <span class="sc">!=</span> <span class="dv">1</span>))</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;each row must have exactly one of lE, lU equal to 1&quot;</span>)</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyNA</span>(df[df[, <span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>, <span class="st">&#39;y_t&#39;</span>]))</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;y_t is missing in at least one employed row&quot;</span>)</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">is.unsorted</span>(<span class="fu">order</span>(df[, <span class="st">&#39;id&#39;</span>], df[, <span class="st">&#39;t&#39;</span>])))</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;df must be sorted by id, then t&quot;</span>)</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">anyDuplicated</span>(df[, <span class="fu">c</span>(<span class="st">&#39;id&#39;</span>, <span class="st">&#39;t&#39;</span>), <span class="at">drop =</span> <span class="cn">FALSE</span>]))</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;there are duplicate (id, t) rows&quot;</span>)</span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a>  same_person <span class="ot">=</span> <span class="fu">diff</span>(df[, <span class="st">&#39;id&#39;</span>]) <span class="sc">==</span> <span class="dv">0</span></span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(<span class="fu">diff</span>(df[, <span class="st">&#39;t&#39;</span>])[same_person] <span class="sc">!=</span> <span class="dv">1</span>))</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;t must increase by exactly 1 within each person (no gaps)&quot;</span>)</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">any</span>(<span class="fu">table</span>(df[, <span class="st">&#39;id&#39;</span>]) <span class="sc">&lt;</span> <span class="dv">2</span>))</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;every person needs at least 2 rows&quot;</span>)</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">sum</span>(df[, <span class="st">&#39;lE&#39;</span>]) <span class="sc">==</span> <span class="dv">0</span> <span class="sc">||</span> <span class="fu">sum</span>(df[, <span class="st">&#39;lU&#39;</span>]) <span class="sc">==</span> <span class="dv">0</span>)</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    <span class="fu">stop</span>(<span class="st">&quot;the dataset as a whole needs at least one employed row and one unemployed row &quot;</span>,</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>         <span class="st">&quot;(not every person needs both)&quot;</span>)</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">message</span>(<span class="st">&quot;df looks OK: &quot;</span>, <span class="fu">length</span>(<span class="fu">unique</span>(df[, <span class="st">&#39;id&#39;</span>])), <span class="st">&quot; people, &quot;</span>, <span class="fu">nrow</span>(df), <span class="st">&quot; rows, &quot;</span>,</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>          <span class="fu">sum</span>(df[, <span class="st">&#39;lU&#39;</span>]), <span class="st">&quot; unemployed rows&quot;</span>)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(<span class="cn">TRUE</span>)</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div class="cell">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>EM_update <span class="ot">=</span> <span class="cf">function</span>(<span class="at">tol =</span> <span class="fl">1e-6</span>,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>                     <span class="at">iter =</span> <span class="dv">0</span>,</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>                     <span class="at">ll_change =</span> <span class="cn">Inf</span>,</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>                     <span class="at">max_iter =</span> <span class="dv">50</span>,</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>                     <span class="at">B_E =</span> <span class="fl">0.02</span>,</span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>                     <span class="at">B_U =</span> <span class="sc">-</span><span class="fl">0.1</span>,</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>                     <span class="at">Q_E =</span> <span class="fl">0.04</span>,</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">Q_U =</span> <span class="fl">0.09</span>,</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>                     <span class="at">R =</span> <span class="fl">0.05</span>,</span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>                     <span class="at">F_0 =</span> <span class="fl">0.93</span>,</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>                     <span class="at">Q_0 =</span> <span class="fl">0.2</span>,</span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>                     <span class="co"># initial state variance</span></span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>                     M_0</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>                     </span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>                     <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">c</span>(Q_0, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>),</span>
+<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>                     <span class="at">F_mat_0 =</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(F_0, <span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">0</span>),</span>
+<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">byrow =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>                                      <span class="at">nrow =</span> <span class="dv">2</span>),</span>
+<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>                     <span class="at">zeta_0 =</span> <span class="fu">matrix</span>(<span class="at">data =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>), <span class="at">ncol =</span> <span class="dv">1</span>),</span>
+<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>                     <span class="co"># initial state guess</span></span>
+<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>                     df) {</span>
+<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  <span class="co"># check the data matrix </span></span>
+<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">check_df</span>(df)</span>
+<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>    <span class="co"># split the data into one matrix per person, once</span></span>
+<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>  df_by_id <span class="ot">=</span> <span class="fu">lapply</span>(<span class="fu">unique</span>(df[, <span class="st">&#39;id&#39;</span>]), <span class="cf">function</span>(i) df[df[, <span class="st">&#39;id&#39;</span>] <span class="sc">==</span> i, , <span class="at">drop =</span> <span class="cn">FALSE</span>])</span>
+<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>  <span class="co"># create placeholder for the log-likelihood changes between iterations </span></span>
+<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  ll_path <span class="ot">=</span> <span class="fu">list</span>()</span>
+<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  <span class="co"># compute log-likelihood with initial parameter guesses</span></span>
+<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  ll_old <span class="ot">=</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(df_by_id, <span class="cf">function</span>(d)</span>
+<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>    <span class="fu">EM_update_log_likelihood</span>(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d)))</span>
+<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a>  <span class="co"># begin loop</span></span>
+<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>  <span class="cf">while</span> (ll_change <span class="sc">&gt;</span> tol <span class="sc">&amp;&amp;</span> iter <span class="sc">&lt;</span> max_iter) {</span>
+<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>    iter <span class="ot">=</span> iter <span class="sc">+</span> <span class="dv">1</span></span>
+<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>    <span class="co"># run kalman smoother with current parameter guesses on each individual</span></span>
+<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a>    ks_by_id <span class="ot">=</span> <span class="fu">lapply</span>(</span>
+<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a>      <span class="at">X =</span> df_by_id,</span>
+<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a>      <span class="at">FUN =</span> <span class="cf">function</span>(d) {</span>
+<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a>        <span class="fu">kalman_smoother</span>(</span>
+<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a>          <span class="at">F_mat =</span> F_mat_0,</span>
+<span id="cb13-44"><a href="#cb13-44" aria-hidden="true" tabindex="-1"></a>          <span class="at">zeta_0 =</span> zeta_0,</span>
+<span id="cb13-45"><a href="#cb13-45" aria-hidden="true" tabindex="-1"></a>          <span class="at">B_E =</span> B_E,</span>
+<span id="cb13-46"><a href="#cb13-46" aria-hidden="true" tabindex="-1"></a>          <span class="at">B_U =</span> B_U,</span>
+<span id="cb13-47"><a href="#cb13-47" aria-hidden="true" tabindex="-1"></a>          <span class="at">Q_E =</span> Q_E,</span>
+<span id="cb13-48"><a href="#cb13-48" aria-hidden="true" tabindex="-1"></a>          <span class="at">Q_U =</span> Q_U,</span>
+<span id="cb13-49"><a href="#cb13-49" aria-hidden="true" tabindex="-1"></a>          <span class="at">M_0 =</span> M_0,</span>
+<span id="cb13-50"><a href="#cb13-50" aria-hidden="true" tabindex="-1"></a>          <span class="at">R =</span> R,</span>
+<span id="cb13-51"><a href="#cb13-51" aria-hidden="true" tabindex="-1"></a>          <span class="at">df =</span> d</span>
+<span id="cb13-52"><a href="#cb13-52" aria-hidden="true" tabindex="-1"></a>        )</span>
+<span id="cb13-53"><a href="#cb13-53" aria-hidden="true" tabindex="-1"></a>      }</span>
+<span id="cb13-54"><a href="#cb13-54" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-55"><a href="#cb13-55" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-56"><a href="#cb13-56" aria-hidden="true" tabindex="-1"></a>    <span class="co"># flatten </span></span>
+<span id="cb13-57"><a href="#cb13-57" aria-hidden="true" tabindex="-1"></a>    ks <span class="ot">=</span> <span class="fu">unlist</span>(ks_by_id, <span class="at">recursive =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb13-58"><a href="#cb13-58" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-59"><a href="#cb13-59" aria-hidden="true" tabindex="-1"></a>    <span class="co"># update the new parameters using the smoothed states</span></span>
+<span id="cb13-60"><a href="#cb13-60" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-61"><a href="#cb13-61" aria-hidden="true" tabindex="-1"></a>    <span class="do">## F_mat</span></span>
+<span id="cb13-62"><a href="#cb13-62" aria-hidden="true" tabindex="-1"></a>    F_mat_new <span class="ot">=</span> <span class="fu">EM_update_Fmat</span>(</span>
+<span id="cb13-63"><a href="#cb13-63" aria-hidden="true" tabindex="-1"></a>      <span class="at">ks =</span> ks,</span>
+<span id="cb13-64"><a href="#cb13-64" aria-hidden="true" tabindex="-1"></a>      <span class="at">B_E =</span> B_E,</span>
+<span id="cb13-65"><a href="#cb13-65" aria-hidden="true" tabindex="-1"></a>      B_U,</span>
+<span id="cb13-66"><a href="#cb13-66" aria-hidden="true" tabindex="-1"></a>      <span class="at">Q_E =</span> Q_E,</span>
+<span id="cb13-67"><a href="#cb13-67" aria-hidden="true" tabindex="-1"></a>      <span class="at">Q_U =</span> Q_U,</span>
+<span id="cb13-68"><a href="#cb13-68" aria-hidden="true" tabindex="-1"></a>      <span class="at">lE =</span> df[,<span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb13-69"><a href="#cb13-69" aria-hidden="true" tabindex="-1"></a>      <span class="at">lU =</span> df[,<span class="st">&#39;lU&#39;</span>] <span class="sc">==</span> <span class="dv">1</span></span>
+<span id="cb13-70"><a href="#cb13-70" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-71"><a href="#cb13-71" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-72"><a href="#cb13-72" aria-hidden="true" tabindex="-1"></a>    <span class="co"># B^E, B^U</span></span>
+<span id="cb13-73"><a href="#cb13-73" aria-hidden="true" tabindex="-1"></a>    B_new <span class="ot">=</span> <span class="fu">EM_update_B</span>(<span class="at">ks =</span> ks, <span class="at">F_mat_new =</span> F_mat_new, <span class="at">lE =</span> df[,<span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb13-74"><a href="#cb13-74" aria-hidden="true" tabindex="-1"></a>      <span class="at">lU =</span> df[,<span class="st">&#39;lU&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb13-75"><a href="#cb13-75" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-76"><a href="#cb13-76" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Q^E, Q^U</span></span>
+<span id="cb13-77"><a href="#cb13-77" aria-hidden="true" tabindex="-1"></a>    Q_new <span class="ot">=</span> <span class="fu">EM_update_Q</span>(</span>
+<span id="cb13-78"><a href="#cb13-78" aria-hidden="true" tabindex="-1"></a>      <span class="at">ks =</span> ks,</span>
+<span id="cb13-79"><a href="#cb13-79" aria-hidden="true" tabindex="-1"></a>      <span class="at">lE =</span> df[,<span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb13-80"><a href="#cb13-80" aria-hidden="true" tabindex="-1"></a>      <span class="at">lU =</span> df[,<span class="st">&#39;lU&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>,</span>
+<span id="cb13-81"><a href="#cb13-81" aria-hidden="true" tabindex="-1"></a>      <span class="at">F_mat =</span> F_mat_new,</span>
+<span id="cb13-82"><a href="#cb13-82" aria-hidden="true" tabindex="-1"></a>      <span class="at">B_E =</span> B_new<span class="sc">$</span>B_E_new,</span>
+<span id="cb13-83"><a href="#cb13-83" aria-hidden="true" tabindex="-1"></a>      <span class="at">B_U =</span> B_new<span class="sc">$</span>B_U_new</span>
+<span id="cb13-84"><a href="#cb13-84" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-85"><a href="#cb13-85" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-86"><a href="#cb13-86" aria-hidden="true" tabindex="-1"></a>    <span class="co"># R </span></span>
+<span id="cb13-87"><a href="#cb13-87" aria-hidden="true" tabindex="-1"></a>    R_new <span class="ot">=</span> <span class="fu">EM_update_R</span>(<span class="at">y =</span> df[,<span class="st">&#39;y_t&#39;</span>], <span class="at">ks =</span> ks, <span class="at">lE =</span> df[,<span class="st">&#39;lE&#39;</span>] <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb13-88"><a href="#cb13-88" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-89"><a href="#cb13-89" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Q_0 </span></span>
+<span id="cb13-90"><a href="#cb13-90" aria-hidden="true" tabindex="-1"></a>    Q_0_new <span class="ot">=</span> <span class="fu">mean</span>(<span class="fu">sapply</span>(ks_by_id, EM_update_Q0))</span>
+<span id="cb13-91"><a href="#cb13-91" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-92"><a href="#cb13-92" aria-hidden="true" tabindex="-1"></a>    <span class="co"># overwrite the old parameters with the new ones</span></span>
+<span id="cb13-93"><a href="#cb13-93" aria-hidden="true" tabindex="-1"></a>    F_mat_0 <span class="ot">=</span> F_mat_new</span>
+<span id="cb13-94"><a href="#cb13-94" aria-hidden="true" tabindex="-1"></a>    B_E <span class="ot">=</span> B_new<span class="sc">$</span>B_E_new</span>
+<span id="cb13-95"><a href="#cb13-95" aria-hidden="true" tabindex="-1"></a>    B_U <span class="ot">=</span> B_new<span class="sc">$</span>B_U_new</span>
+<span id="cb13-96"><a href="#cb13-96" aria-hidden="true" tabindex="-1"></a>    Q_E <span class="ot">=</span> Q_new<span class="sc">$</span>Q_E_new</span>
+<span id="cb13-97"><a href="#cb13-97" aria-hidden="true" tabindex="-1"></a>    Q_U <span class="ot">=</span> Q_new<span class="sc">$</span>Q_U_new</span>
+<span id="cb13-98"><a href="#cb13-98" aria-hidden="true" tabindex="-1"></a>    R <span class="ot">=</span> R_new</span>
+<span id="cb13-99"><a href="#cb13-99" aria-hidden="true" tabindex="-1"></a>    Q_0 <span class="ot">=</span> Q_0_new</span>
+<span id="cb13-100"><a href="#cb13-100" aria-hidden="true" tabindex="-1"></a>    M_0 <span class="ot">=</span> <span class="fu">matrix</span>(<span class="fu">c</span>(Q_0, <span class="dv">0</span>, <span class="dv">0</span>, <span class="dv">0</span>), <span class="at">nrow =</span> <span class="dv">2</span>, <span class="at">byrow =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb13-101"><a href="#cb13-101" aria-hidden="true" tabindex="-1"></a>    </span>
+<span id="cb13-102"><a href="#cb13-102" aria-hidden="true" tabindex="-1"></a>    <span class="co"># store the log-likelihood from the new parameters</span></span>
+<span id="cb13-103"><a href="#cb13-103" aria-hidden="true" tabindex="-1"></a>    ll_new <span class="ot">=</span> <span class="fu">sum</span>(<span class="fu">sapply</span>(<span class="fu">unique</span>(df[, <span class="st">&#39;id&#39;</span>]), <span class="cf">function</span>(i)</span>
+<span id="cb13-104"><a href="#cb13-104" aria-hidden="true" tabindex="-1"></a>  <span class="fu">EM_update_log_likelihood</span>(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R,</span>
+<span id="cb13-105"><a href="#cb13-105" aria-hidden="true" tabindex="-1"></a>                           df[df[, <span class="st">&#39;id&#39;</span>] <span class="sc">==</span> i, , <span class="at">drop =</span> <span class="cn">FALSE</span>])))</span>
+<span id="cb13-106"><a href="#cb13-106" aria-hidden="true" tabindex="-1"></a>    ll_change <span class="ot">=</span> ll_new <span class="sc">-</span> ll_old</span>
+<span id="cb13-107"><a href="#cb13-107" aria-hidden="true" tabindex="-1"></a>    ll_path[[iter]] <span class="ot">=</span> <span class="fu">as.numeric</span>(ll_change)</span>
+<span id="cb13-108"><a href="#cb13-108" aria-hidden="true" tabindex="-1"></a>    ll_old <span class="ot">=</span> ll_new</span>
+<span id="cb13-109"><a href="#cb13-109" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb13-110"><a href="#cb13-110" aria-hidden="true" tabindex="-1"></a>  </span>
+<span id="cb13-111"><a href="#cb13-111" aria-hidden="true" tabindex="-1"></a>  <span class="fu">return</span>(<span class="fu">list</span>(</span>
+<span id="cb13-112"><a href="#cb13-112" aria-hidden="true" tabindex="-1"></a>    <span class="at">parameters =</span> <span class="fu">list</span>(</span>
+<span id="cb13-113"><a href="#cb13-113" aria-hidden="true" tabindex="-1"></a>      <span class="at">F_mat =</span> F_mat_0,</span>
+<span id="cb13-114"><a href="#cb13-114" aria-hidden="true" tabindex="-1"></a>      <span class="at">B_E =</span> B_E,</span>
+<span id="cb13-115"><a href="#cb13-115" aria-hidden="true" tabindex="-1"></a>      <span class="at">B_U =</span> B_U,</span>
+<span id="cb13-116"><a href="#cb13-116" aria-hidden="true" tabindex="-1"></a>      <span class="at">Q_E =</span> Q_E,</span>
+<span id="cb13-117"><a href="#cb13-117" aria-hidden="true" tabindex="-1"></a>      <span class="at">Q_U =</span> Q_U,</span>
+<span id="cb13-118"><a href="#cb13-118" aria-hidden="true" tabindex="-1"></a>      <span class="at">R =</span> R,</span>
+<span id="cb13-119"><a href="#cb13-119" aria-hidden="true" tabindex="-1"></a>      <span class="at">Q_0 =</span> Q_0</span>
+<span id="cb13-120"><a href="#cb13-120" aria-hidden="true" tabindex="-1"></a>    ), </span>
+<span id="cb13-121"><a href="#cb13-121" aria-hidden="true" tabindex="-1"></a>    <span class="at">state =</span> ks, </span>
+<span id="cb13-122"><a href="#cb13-122" aria-hidden="true" tabindex="-1"></a>    <span class="at">quality_checks =</span> <span class="fu">list</span>(</span>
+<span id="cb13-123"><a href="#cb13-123" aria-hidden="true" tabindex="-1"></a>      <span class="at">ll_path =</span> ll_path</span>
+<span id="cb13-124"><a href="#cb13-124" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb13-125"><a href="#cb13-125" aria-hidden="true" tabindex="-1"></a>  ))</span>
+<span id="cb13-126"><a href="#cb13-126" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb13-127"><a href="#cb13-127" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-128"><a href="#cb13-128" aria-hidden="true" tabindex="-1"></a>start <span class="ot">=</span> <span class="fu">Sys.time</span>()</span>
+<span id="cb13-129"><a href="#cb13-129" aria-hidden="true" tabindex="-1"></a>result <span class="ot">=</span> <span class="fu">EM_update</span>(<span class="at">df =</span> df)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>df looks OK: 1 people, 5 rows, 1 unemployed rows</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">difftime</span>(<span class="fu">Sys.time</span>(), start))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code>Time difference of 0.478008 secs</code></pre>
+</div>
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="dv">1</span><span class="sc">:</span><span class="fu">length</span>(result<span class="sc">$</span>quality_checks<span class="sc">$</span>ll_path),</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="fu">unlist</span>(result<span class="sc">$</span>quality_checks<span class="sc">$</span>ll_path),</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">&#39;changes to log-likelihood&#39;</span>, </span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">&#39;iterations&#39;</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img role="img" src="data:image/png;base64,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" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
 </section>
 
 </main>
