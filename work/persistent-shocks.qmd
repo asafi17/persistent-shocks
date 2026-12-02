@@ -2042,3 +2042,14 @@ plot(
   xlab = 'iterations'
 )
 ```
+
+
+## Validating our work 
+
+There are fundamentally three questions we want to answer:
+
+1. **State recovery**: Given the true parameters of the income process, how accurately does our Kalman smoother recover latent persistent earnings?   
+
+2. **Parameter recovery**: Given only observed earnings and employment histories, how accurately does our EM algorithm recover the true parameters?    
+
+3. **Robustness**: How well does our estimator perform when the true income process deviates from our modeling assumptions?

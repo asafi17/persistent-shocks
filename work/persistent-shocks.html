@@ -4910,6 +4910,7 @@ window.Quarto = {
   <li><a href="#log-likelihood-scoring" id="toc-log-likelihood-scoring" class="nav-link" data-scroll-target="#log-likelihood-scoring"><span class="header-section-number">8.6</span> Log-likelihood scoring</a></li>
   <li><a href="#iterative-umbrella-while-loop" id="toc-iterative-umbrella-while-loop" class="nav-link" data-scroll-target="#iterative-umbrella-while-loop"><span class="header-section-number">8.7</span> Iterative umbrella while loop</a></li>
   </ul></li>
+  <li><a href="#validating-our-work" id="toc-validating-our-work" class="nav-link" data-scroll-target="#validating-our-work"><span class="header-section-number">9</span> Validating our work</a></li>
   </ul>
 </nav>
 </div>
@@ -5599,8 +5600,8 @@ J_t(M_{t+1|T}-M_{t+1|t})J_t&#39;
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>              <span class="at">caption =</span> <span class="st">&#39;Fake dataset&#39;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div class="datatables html-widget html-fill-item" id="htmlwidget-4435bfdc802e78d9bd48" style="width:100%;height:auto;"></div>
-<script type="application/json" data-for="htmlwidget-4435bfdc802e78d9bd48">{"x":{"filter":"none","vertical":false,"caption":"<caption>Fake dataset<\/caption>","data":[[1,2,3,4,5],[1,1,0,1,1],[0,0,1,0,0],[0.25,0.42,null,0.1,0.3]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>t<\/th>\n      <th>lE<\/th>\n      <th>lU<\/th>\n      <th>y_t<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[0,1,2,3]},{"name":"t","targets":0},{"name":"lE","targets":1},{"name":"lU","targets":2},{"name":"y_t","targets":3}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
+<div class="datatables html-widget html-fill-item" id="htmlwidget-17d7aef35c69812945b7" style="width:100%;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-17d7aef35c69812945b7">{"x":{"filter":"none","vertical":false,"caption":"<caption>Fake dataset<\/caption>","data":[[1,2,3,4,5],[1,1,0,1,1],[0,0,1,0,0],[0.25,0.42,null,0.1,0.3]],"container":"<table class=\"display\">\n  <thead>\n    <tr>\n      <th>t<\/th>\n      <th>lE<\/th>\n      <th>lU<\/th>\n      <th>y_t<\/th>\n    <\/tr>\n  <\/thead>\n<\/table>","options":{"columnDefs":[{"className":"dt-right","targets":[0,1,2,3]},{"name":"t","targets":0},{"name":"lE","targets":1},{"name":"lU","targets":2},{"name":"y_t","targets":3}],"order":[],"autoWidth":false,"orderClasses":false}},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <p>The purpose of the paper is to estimate the persistent income component of the individual using the observed and unobserved periods.</p>
@@ -6804,7 +6805,7 @@ S_0 = \sum_{i=1}^{N}\mathbb E_k[z_{i0}^2]
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">difftime</span>(<span class="fu">Sys.time</span>(), start))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-stdout">
-<pre><code>Time difference of 2.709749 secs</code></pre>
+<pre><code>Time difference of 2.501465 secs</code></pre>
 </div>
 <details class="code-fold">
 <summary>Code</summary>
@@ -6824,6 +6825,15 @@ S_0 = \sum_{i=1}^{N}\mathbb E_k[z_{i0}^2]
 </div>
 </div>
 </section>
+</section>
+<section id="validating-our-work" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="validating-our-work"><span class="header-section-number">9</span> Validating our work</h2>
+<p>There are fundamentally three questions we want to answer:</p>
+<ol type="1">
+<li><p><strong>State recovery</strong>: Given the true parameters of the income process, how accurately does our Kalman smoother recover latent persistent earnings?</p></li>
+<li><p><strong>Parameter recovery</strong>: Given only observed earnings and employment histories, how accurately does our EM algorithm recover the true parameters?</p></li>
+<li><p><strong>Robustness</strong>: How well does our estimator perform when the true income process deviates from our modeling assumptions?</p></li>
+</ol>
 </section>
 
 </main>
