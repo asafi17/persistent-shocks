@@ -33,19 +33,19 @@ df = cbind(
 
 ### Setup
 
-Suppose we have a room whose temperature changes over time. We take one thermometer reading every minute. We have two sources of uncertainty: 
+Suppose we have a room whose temperature changes over time. We take one thermometer reading every minute. We have two sources of uncertainty:
 
-1. *Process noise*: The room's actual temperature can change unpredictably because of airflow, heating, sunlight, etc. 
+1.  *Process noise*: The room's actual temperature can change unpredictably because of airflow, heating, sunlight, etc.
 
-2. *Measurement noise*: Our thermometer doesn't perfectly measure the true temperature. 
+2.  *Measurement noise*: Our thermometer doesn't perfectly measure the true temperature.
 
-Let $x_t$ be the true temperature at minute $t$, $y_t$ the thermometer reading at minute $t$, $\eta_t$ the random change in true temperature, and $\epsilon_t$ the thermometer measurement error. Our model/state equation is: 
+Let $x_t$ be the true temperature at minute $t$, $y_t$ the thermometer reading at minute $t$, $\eta_t$ the random change in true temperature, and $\epsilon_t$ the thermometer measurement error. Our model/state equation is:
 
 $$
 x_t = x_{t-1} + \eta_t, \eta_t \sim N(0, Q)
 $$
 
-and a measurement equation: 
+and a measurement equation:
 
 $$
 y_t = x_t + \epsilon_t, \space \epsilon_t \sim N(0,R)
@@ -53,27 +53,27 @@ $$
 
 The standard Kalman filter assumes the disturbances $\eta, \epsilon$ are
 
-- mutually independent  
-- serially independent    
-- independent of the initial state  
+-   mutually independent\
+-   serially independent\
+-   independent of the initial state
 
 Let $Y_t = \{y_1, ..., y_t\}$
 
-We want to derive two quantities: 
+We want to derive two quantities:
 
-1. The *a priori* predicted state 
+1.  The *a priori* predicted state
 
 $$
 \hat{x}_{t|t-1}=E[x_t\mid Y_{t-1}]
 $$
 
-2. The filtered (*a posteriori*) state (after observing $y_t$)
+2.  The filtered (*a posteriori*) state (after observing $y_t$)
 
 $$
 \hat{x}_{t|t} = E[x_t | Y_{t}]
 $$
 
-Their conditional error variances are: 
+Their conditional error variances are:
 
 $$
 P_{t|t-1} = \text{Var}(x_t | Y_{t-1})
@@ -125,7 +125,7 @@ P_{t|t-1} &= P_{t-1|t-1} + Q
 }
 $$
 
-Next, we need a way to incorporate information from new measurements -- when we read the thermometer again in a minute. 
+Next, we need a way to incorporate information from new measurements -- when we read the thermometer again in a minute.
 
 ### Deriving the Kalman Gain and *A Posteriori* Prediction
 
@@ -135,7 +135,7 @@ $$
 \nu_t = y_t - \hat{x}_{t|t-1}
 $$
 
-We can derive the conditional expectation of this term to show that it is 0. 
+We can derive the conditional expectation of this term to show that it is 0.
 
 $$
 \begin{aligned}
@@ -147,7 +147,7 @@ E[\nu_t | Y_{t-1}] &= E[y_t - \hat{x}_{t|t-1} | Y_{t-1}] \\
 \end{aligned}
 $$
 
-And also find its variance 
+And also find its variance
 
 $$
 \begin{aligned}
@@ -157,24 +157,23 @@ $$
 \end{aligned}
 $$
 
-and finally, its covariance with the state 
+and finally, its covariance with the state
 
-:::{.callout-note}
+::: callout-note
 The derivation below requires us to recall that
 
 $$
 \text{Var}(X) + E[X]^2 = E[X^2]
 $$
 
-and 
+and
 
 $$
-E[XY]  = \text{Cov}(XY) + E[X]E[Y]
+E[XY]  = \text{Cov}(X,Y) + E[X]E[Y]
 $$
 :::
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \begin{aligned}
 \text{Cov}(x_t, \nu_t | Y_{t-1}) &= E[x_t \nu_t | Y_{t-1}] - E[x_t|Y_{t-1}]E[\nu_t|Y_{t-1}] \\ 
@@ -182,25 +181,21 @@ $$
 &= E[x_t (x_t + \epsilon_t - \hat{x}_{t|t-1})|Y_{t-1}] \\ 
 &= E[x_t^2 + x_t \epsilon_t - x_t \hat{x}_{t|t-1} | Y_{t-1}] \\ 
 &= E[x_t^2 | Y_{t-1}] - E[x_t \epsilon_t | Y_{t-1}] - \hat{x}_{t|t-1}^2 \\ 
-&= \underbrace{\text{Var}(x_t | Y_{t-1}) + E[x_t|Y_{t-1}]^2}_{E[x_t^2 | Y_{t-1}]} - \underbrace{\text{Cov}(x_t, \epsilon_t | Y_{t-1}) - E[x_t | Y_{t-1}]  E[\epsilon_t | Y_{t-1}]}_{E[x_t \epsilon_t | Y_{t-1}]} - \hat{x}_{t|t-1}^2 \\ 
+&= \underbrace{\text{Var}(x_t | Y_{t-1}) + E[x_t|Y_{t-1}]^2}_{E[x_t^2 | Y_{t-1}]} - \underbrace{\text{Cov}(x_t, \epsilon_t | Y_{t-1}) + E[x_t | Y_{t-1}]  E[\epsilon_t | Y_{t-1}]}_{E[x_t \epsilon_t | Y_{t-1}]} - \hat{x}_{t|t-1}^2 \\ 
 &= P_{t|t-1} + \hat{x}_{t|t-1}^2 + 0 -0 + 0- \hat{x}_{t|t-1}^2 \\ 
 &= P_{t|t-1}
 \end{aligned}
 $$
-
 :::
 
-
-:::{.callout-note}
-
-Recall the conditional expectation formula for jointly Gaussian variables is: 
+::: callout-note
+Recall the conditional expectation formula for jointly Gaussian variables is:
 
 $$
 E[X\mid Z]
 =
 E[X]+\frac{\operatorname{Cov}(X,Z)}{\operatorname{Var}(Z)}(Z-E[Z])
 $$
-
 :::
 
 Substituting $X = x_t$ and $Z = \nu_t$ into the conditional expectation expression above
@@ -216,10 +211,10 @@ E[x_t | Y_{t-1}]+\frac{\operatorname{Cov}(x_t,\nu_t | Y_{t-1})}{\operatorname{Va
 \end{aligned}
 $$
 
-Next we need to derive an estimate for our posterior uncertainty. 
+Next we need to derive an estimate for our posterior uncertainty.
 
-:::{.callout-note}
-Recall the conditional variance formula for jointly normal variables is: 
+::: callout-note
+Recall the conditional variance formula for jointly normal variables is:
 
 $$
 \text{Var}(X\mid Z)
@@ -228,20 +223,18 @@ $$
 $$
 :::
 
-
 Substituting $x_t$ for $X$ and $\nu_t$ for $Z$
 
 $$
 \begin{aligned}
-\text{Var}(x_t | \nu_t, Y_{t-1}) &= \text{Var}(x_t | \nu_t, Y_{t-1}) + \frac{\text{Cov}(x_t, \nu_t |  Y_{t-1})}{\text{Var}(\nu_t | Y_{t-1})} \\ 
+\text{Var}(x_t | \nu_t, Y_{t-1}) &= \text{Var}(x_t | \nu_t, Y_{t-1}) - \frac{\text{Cov}(x_t, \nu_t |  Y_{t-1})}{\text{Var}(\nu_t | Y_{t-1})} \\ 
 &= P_{t|t-1} - \frac{P_{t|t-1}^2}{P_{t|t-1} + R} \\ 
 &= P_{t|t-1} - K_t P_{t|t-1} \\ 
 \boxed{P_{t|t} = P_{t|t-1}(1 - K_t)}
 \end{aligned}
 $$
 
-and we've finished our derivation of the Kalman filter in scalar form! 
-
+and we've finished our derivation of the Kalman filter in scalar form!
 
 ## What are we trying to estimate?
 
@@ -266,9 +259,6 @@ This model illustrates that there are **two sources of uncertainty** when predic
 2.  New uncertainty: Today's shock $\nu_{it}$ is unpredictable.
 
 We will define $M_{i, t|t}$ as the *posterior* variance of our uncertainty about today's true persistent earnings, $M_{i, t|t-1}$ as the *prior* variance of our uncertainty about today's true persistent earnings (e.g., before observing today's income for individual *i*). Then we will allow the machinery of the Kalman filter to produce our estimate of persistent income as well as our uncertainty around that latent state.
-
-
-
 
 ## Two-state Kalman filter from Braxton et al
 
@@ -406,7 +396,7 @@ kalman_filter = function(F_mat,
   # placeholder for filter results
   filter_results = list()
   
-  for (i in 1:nrow(df)) {
+  for (i in seq_len(nrow(df))) {
     # store whether employed this period
     employ = df[i, 'lE'] == 1
     
@@ -441,10 +431,16 @@ kalman_filter = function(F_mat,
       K_t = M_minus %*% t(H) %*% solve(H %*% M_minus %*% t(H) + R)
       
       # 4) update the state estimate using Kalman gain
-      zeta_plus = zeta_minus + K_t %*% (df[t = i, 'y_t'] - H %*% zeta_minus)
+      zeta_plus = zeta_minus + K_t %*%  (df[i, 'y_t'] - H %*% zeta_minus)
       
-      # 5) update the covariance of the error
-      M_plus = M_minus - K_t %*% H %*% M_minus
+      # 5) update the covariance of the error (using Joseph form to avoid floating-point)
+      A = diag(2) - K_t %*% H
+      
+      M_plus = A %*% M_minus %*% t(A) +
+        R * tcrossprod(K_t)
+
+# Enforce numerical symmetry
+M_plus = (M_plus + t(M_plus)) / 2
       
     } else {
       K_t = matrix(c(0, 0), ncol = 1)
@@ -632,59 +628,68 @@ $$ {#eq-smoothing-estimate}
 
 In the section above, we defined our smoothed estimate. Next, we will derive the smoothed covariance.
 
-First, we need to define the smoothing prediction error.
-
-$$
-e_{it}^s = \zeta_{it} -  \hat{\zeta}_{it|T}
-$$
-
-and the conditional regression error that we found during our smoothing gain derivation
-
-$$
-e_{it}^r = \zeta_{it} - E[\zeta_{it} | \zeta_{i,t+1}, Y_{it}]
+For readability, suppress the individual index and write the conditional regression equation as $$
+E[\zeta_t\mid\zeta_{t+1},Y_t]
+=
+\hat\zeta_{t|t}
++
+J_t(\zeta_{t+1}-\hat\zeta_{t+1|t}).
 $$
 
-Substituting the conditional regression equation into the expression for $e_{it}^s$
-
-$$
-e_{it}^s = \zeta_{it} - \hat{\zeta}_{i,t|t} - J_{it} (\zeta_{i,t+1|T} - \hat{\zeta}_{i,t+1|t})
-$$
-
-Next, we need to calculate the uncertainty of this error.
-
-$$
-\operatorname{Var}(e_{it}^{s}|Y_{it}) = E[e_{it}^s e^{s'}_{it} | Y_{it}] - E[e_{it}^s | Y_{it}] E[e_{it}^s|Y_{it}]'
+The conditional covariance is $$
+\operatorname{Var}(\zeta_t\mid\zeta_{t+1},Y_t)
+=
+M_{t|t}-J_tM_{t+1|t}J_t'.
 $$
 
-and because our prediction has conditional mean zero
-
-$$
-\operatorname{Var}(e^s_{it}|Y_{it}) = E[e_{it}^s e_{it}^{s'} | Y_{it}] 
-$$
-
-substituting in the expression for the prediction error
-
-$$
-\operatorname{Var}(e^s_{it}|Y_{it}) = E[(\zeta_{it} - \hat{\zeta}_{i,t|t} - J_{i,t} (\zeta_{i,t+1} - \hat{\zeta}_{i,t+1|t})) (\zeta_{it} - \hat{\zeta}_{i,t|t} - J_{i,t} (\zeta_{i,t+1} - \hat{\zeta}_{i,t+1|t}))' | Y_{it}] 
-$$
-
-Applying the transpose
-
-$$
-e_{it}^{s'} = \zeta_{it}' - \hat{\zeta}_{i,t|t}' - \zeta_{i,t+1}' J_{it}' + \hat{\zeta}_{i,t+1|t}' J_{it}'
+By the law of total variance, $$
+\begin{aligned}
+M_{t|T}
+={}&
+E[\operatorname{Var}(\zeta_t\mid
+\zeta_{t+1},Y_T)\mid Y_T]\\
+&+
+\operatorname{Var}\big(
+E[\zeta_t\mid\zeta_{t+1},Y_T]
+\mid Y_T\big).
+\end{aligned}
 $$
 
-and knowing that
-
-$$
-e_{it}^s e_{it}^{s'} = (\zeta_{it} - \hat{\zeta}_{i,t|t} - J_{it} \zeta_{i,t+1} + J_{it} \hat{\zeta}_{i,t+1|t}) (\zeta_{it}' - \hat{\zeta}_{i,t|t}' - \zeta_{i,t+1}' J_{it}' + \hat{\zeta}_{i,t+1|t}' J_{it}')
+Using the Markov property, the first term reduces to $$
+M_{t|t}-J_tM_{t+1|t}J_t'.
 $$
 
-After a bunch of algebra, we end up with
+The second term reduces to $$
+\begin{aligned}
+&\operatorname{Var}\left(
+\hat\zeta_{t|t}
++
+J_t(\zeta_{t+1}-\hat\zeta_{t+1|t})
+\mid Y_T
+\right)\\
+&=J_tM_{t+1|T}J_t'.
+\end{aligned}
+$$
 
-$$ 
-\boxed{M_{it|T} = M_{i,t|t} + J_{it} (M_{i,t+1|T} - M_{i,t+1|t}) J_{it}'}
-$$ {#eq-smoothing-covariance}
+Adding the two terms, $$
+M_{t|T}
+=
+M_{t|t}
+-J_tM_{t+1|t}J_t'
++J_tM_{t+1|T}J_t'.
+$$
+
+Therefore,
+
+$$
+\boxed{
+M_{t|T}
+=
+M_{t|t}
++
+J_t(M_{t+1|T}-M_{t+1|t})J_t'
+}.
+$$ {#eq-smoothing-estimate}
 
 ### The algorithm
 
@@ -726,9 +731,9 @@ kalman_smoother = function(F_mat,
   M_s_next = filter_results[[length(filter_results)]]$M_plus
   
   # create placeholder for results
-  smoothed_results = list()
+  smoothed_results = vector("list", nrow(df))
   
-  for (i in (nrow(df) - 1):1) {
+  for (i in rev(seq_len(nrow(df) - 1L))) {
     # compute J
     J_t = filter_results[[i]]$M_plus %*% t(F_mat) %*% solve(filter_results[[i +
                                                                               1]]$M_minus)
@@ -743,6 +748,7 @@ kalman_smoother = function(F_mat,
       (M_s_next - filter_results[[i + 1]]$M_minus) %*%
       t(J_t)
     
+    M_s_t = (M_s_t + t(M_s_t)) / 2
     # update
     zeta_s_next = zeta_s_t
     M_s_next = M_s_t
@@ -947,7 +953,7 @@ For example, suppose we somehow observed the entire persistent earnings series $
 
 $$
 z_t = F z_{t-1} + \nu_t
-$$ 
+$$
 
 we could just estimate $F$ using OLS! But, our actual model is
 
@@ -958,7 +964,7 @@ z_t &= Fz_{t-1}+\nu_t
 \end{aligned}
 $$
 
-Using a bit of algebra we can express $y_t$ excluding persistent income. 
+Using a bit of algebra we can express $y_t$ excluding persistent income.
 
 $$
 \begin{aligned}
@@ -1072,8 +1078,8 @@ To bridge these objects to the numerator and denominator of our EM estimate of $
 
 $$
 \begin{aligned}
-\text{Cov}(XY) &= E[XY] - E[X]E[Y] \rightarrow \\
-E[XY] &= \text{Cov}(XY) + E[X]E[Y]
+\text{Cov}(X,Y) &= E[XY] - E[X]E[Y] \rightarrow \\
+E[XY] &= \text{Cov}(X,Y) + E[X]E[Y]
 \end{aligned}
 $$
 
@@ -1105,35 +1111,34 @@ $$
 providing us with the complete Expectation-Maximization update for $F$
 
 $$
-\boxed{F^{k+1} = \frac{M_{t|T}[1,2] + \hat{z}_{t|T} \hat{z}_{t-1|T}}{M_{t|T}[2,2] + (\hat{z}_{t-1|T})^2}}
+\boxed{F^{k+1} = \frac{\sum_{t=1}^T (M_{t|T}[1,2] + \hat{z}_{t|T} \hat{z}_{t-1|T})}{\sum_{t=1}^T (M_{t|T}[2,2] + (\hat{z}_{t-1|T})^2)}}
 $$
 
-\*Recall that $M_{t|T}$ is the conditional variance-covariance matrix of $z_t$ and $z_{t-1}$ 
+\*Recall that $M_{t|T}$ is the conditional variance-covariance matrix of $z_t$ and $z_{t-1}$
 
 ## EM in Braxton et al
 
 ### Overview
 
-So far we've used the Kalman filter and smoother to estimate each worker's latent earnings state, taking the parameters like persistence and the shock variances as given. Now we ask how do we estimate those parameters from the earnings histories we actually observe? The filter gives us a way to score any candidate set of parameters by adding up the log predictive densities of its one step ahead earnings forecast. The EM algorithm gives us a way to improve that score. In the E-step, we run the Kalman smoother using the current parameters so that each worker's full earnings history informs what we infer about their latent states. In the M-step, we use those smoothed expectations to update the parameters. We repeat the two steps until the observed-data log-likelihood converges. 
+So far we've used the Kalman filter and smoother to estimate each worker's latent earnings state, taking the parameters like persistence and the shock variances as given. Now we ask how do we estimate those parameters from the earnings histories we actually observe? The filter gives us a way to score any candidate set of parameters by adding up the log predictive densities of its one step ahead earnings forecast. The EM algorithm gives us a way to improve that score. In the E-step, we run the Kalman smoother using the current parameters so that each worker's full earnings history informs what we infer about their latent states. In the M-step, we use those smoothed expectations to update the parameters. We repeat the two steps until the observed-data log-likelihood converges.
 
 ### Expectation of the transition residual during $E_k[(r_{it}^U)^2]$
 
-Suppose a worker is unemployed in a particular year. Their persistent earnings evolve according to 
+Suppose a worker is unemployed in a particular year. Their persistent earnings evolve according to
 
 $$
 z_{it} = F z_{i,t-1} + B^U + \nu_{it} \qquad \nu_{it} \sim N(0,Q^U)
 $$
 
-This is the model's prediction for persistent earnings this year and $Q^U$ is the variance of the shock around that prediction. For any candidate values of $F, B^U$, we can define the *transition residual* as the gap between this year's latent persistent earnings and what the transition equation predicts given last year's latent persistent earnings. The E-step we ask how large the *squared residual* is on average across the state pairs the smoother considers plausible. 
+This is the model's prediction for persistent earnings this year and $Q^U$ is the variance of the shock around that prediction. For any candidate values of $F, B^U$, we can define the *transition residual* as the gap between this year's latent persistent earnings and what the transition equation predicts given last year's latent persistent earnings. The E-step we ask how large the *squared residual* is on average across the state pairs the smoother considers plausible.
 
 $$
 (r^{U}_{it})^2 = (z_{it} - \underbrace{(F z_{i,t-1} + B^U)}_{\text{predicted persistent earnings}})^2
 $$
 
-Our Kalman smoother produces estimates of our latent states. So taking the expectation of this squared residual, we find: 
+Our Kalman smoother produces estimates of our latent states. So taking the expectation of this squared residual, we find:
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \begin{aligned}
 E_k[(r^{U}_{it})^2] &= E_k[ (z_{it} - F z_{i,t-1} - B^U)^2] \\ 
@@ -1146,15 +1151,11 @@ E_k[(r^{U}_{it})^2] &= E_k[ (z_{it} - F z_{i,t-1} - B^U)^2] \\
 &= \boxed{(\hat{z}_{it|T} - F \hat{z}_{i,t-1|T} - B^U)^2 + M_{it|T}[1,1] + F^2 M_{it|T}[2,2] -2FM_{it|T}[1,2]}
 \end{aligned}
 $$
-
 :::
-
 
 ### Scoring the square of the transition residual during unemployment with log-likelihood
 
-
-:::{.callout-note}
-
+::: callout-note
 Recall that the conditional normal density function is:
 
 $$
@@ -1169,7 +1170,6 @@ $$
 taking the log-likelihood we get
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \begin{aligned}
 \ln(f(z_{it} | z_{i,t-1}; F, Q^U, B^U)) &= \ln(\frac{1}{\sqrt{2 \pi Q^U}})  - \frac{(z_{it} - F z_{i,t-1} - B^U)^2}{2 Q^U} \\
@@ -1186,7 +1186,7 @@ $$
 \mathbb E_k[\ln f_{\theta} (z_{it} | z_{i,t-1})] = -.5 \ln(2 \pi Q^U) - \frac{\mathbb E_k[(r^U_{it})^2]}{2 Q^U} \\ 
 $$
 
-Next, let $U$ be the set of worker-year transitions in which the worker is unemployed in year $t$, and let $N_U$ be the number of those transitions. Adding their expected log-density contribution gives: 
+Next, let $U$ be the set of worker-year transitions in which the worker is unemployed in year $t$, and let $N_U$ be the number of those transitions. Adding their expected log-density contribution gives:
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
@@ -1199,12 +1199,35 @@ $$
 $$
 :::
 
-where the expectation averages over plausible latent state pairs within each transition. Let $S_U =  \sum_{(i,t)\in U}\mathbb E_k[(r^U_{it})^2]$. The sum adds those contributions across transitions. 
-
+where the expectation averages over plausible latent state pairs within each transition. Let $S_U =  \sum_{(i,t)\in U}\mathbb E_k[(r^U_{it})^2]$. The sum adds those contributions across transitions.
 
 ### Expectation of the transition residual during employment $E_k[(r_{it}^E)^2]$
 
-The approach during employed periods is nearly identical. Persistent earnings during employed periods evolve according to: 
+::: callout-note
+# Notation Note
+
+For convenience, in this section know that
+
+$$
+\boxed{
+E_k[g(z)]
+=
+E_{\theta^{(k)}}[
+g(z)\mid Y^{\mathrm{obs}},L]
+}
+$$
+
+where
+
+$$
+\theta^{(k)}
+=
+\{F^{(k)},B^{E,(k)},B^{U,(k)},
+Q^{E,(k)},Q^{U,(k)},R^{(k)},Q_0^{(k)}\}.
+$$
+:::
+
+The approach during employed periods is nearly identical. Persistent earnings during employed periods evolve according to:
 
 $$
 z_{it} = F z_{i,t-1} + B^E + \nu_{it} \qquad \nu_{it} \sim N(0,Q^E)
@@ -1214,8 +1237,7 @@ and the squared transition residual during employed periods is:
 
 $$
 (r^{E}_{it})^2 = (z_{it} - \underbrace{(F z_{i,t-1} + B^E)}_{\text{predicted persistent earnings}})^2
-$$
-and its expectation is 
+$$ and its expectation is
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
@@ -1226,11 +1248,9 @@ E_k[(r^{E}_{it})^2] &= E_k[ (z_{it} - F z_{i,t-1} - B^E)^2] \\
 $$
 :::
 
-
-
 ### Scoring the square of the transition residual during employment with log-likelihood
 
-Let $\mathcal E$ be the set of employed worker-year transitions and $N_E$ their count. Using the same calculation as for unemployment, the employed transitions contribute 
+Let $\mathcal E$ be the set of employed worker-year transitions and $N_E$ their count. Using the same calculation as for unemployment, the employed transitions contribute
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
 $$
@@ -1263,7 +1283,7 @@ $$
 
 ### Updating the persistence parameter $\widehat F$
 
-To find the optimal $\widehat F$, we differentiate the combined sum of expected square transition residuals object wrt $F$, set equal to 0 and solve. 
+To find the optimal $\widehat F$, we differentiate the combined sum of expected square transition residuals object wrt $F$, set equal to 0 and solve.
 
 $$
 \begin{aligned}
@@ -1275,7 +1295,7 @@ $$
 \end{aligned}
 $$
 
-For the employed term, differentiate the square inside the expectation. The derivative of the expression inside the square is $-z_{i,t-1}$ so 
+For the employed term, differentiate the square inside the expectation. The derivative of the expression inside the square is $-z_{i,t-1}$ so
 
 $$
 \begin{aligned}
@@ -1295,7 +1315,7 @@ z_{it}z_{i,t-1}-Fz_{i,t-1}^{2}-B^E z_{i,t-1}
 \end{aligned}
 $$
 
-For the unemployed term the same chain rule gives 
+For the unemployed term the same chain rule gives
 
 $$
 -\frac{1}{2Q^U}\frac{\partial S_U(F,B^U)}{\partial F}
@@ -1310,7 +1330,6 @@ $$
 Set our derivative equal to zero. Move the two terms containing $F$ to the left and factor out $F$:
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \begin{aligned}
     F\left[
@@ -1366,7 +1385,7 @@ $$
 $$
 :::
 
-Now set this equal to 0 
+Now set this equal to 0
 
 $$
 \begin{aligned}
@@ -1381,7 +1400,6 @@ The employed-specific version is
 $$
 \boxed{\widehat{B}^E(F) = \frac{1}{N_E} \sum_{(i,t) \in \mathcal E} (\hat{z}_{it|T} - F \hat{z}_{i,t-1|T})}
 $$
-
 
 ### Updating variance parameters: $\widehat{Q}^U, \widehat Q^E$
 
@@ -1401,7 +1419,7 @@ $$
 $$
 :::
 
-The employed-specific version is: 
+The employed-specific version is:
 
 $$
 \boxed{\widehat Q^E(F, B^E) = \frac{1}{N_E}\sum_{(i,t)\in \mathcal E}
@@ -1413,7 +1431,6 @@ $$
 Similar approach for $R$ but we need to work with a measurement residual, not the transition one. The measurement residual residual, and its expectation are defined as:
 
 ::: {style="overflow-x: auto; overflow-y: hidden;"}
-
 $$
 \mathbb E_k[(y_{it} - z_{it})^2] = (y_{it} - \hat z_{it|T})^2 + M_{it|T}[1,1]
 $$
@@ -1447,10 +1464,9 @@ $$
 $$
 :::
 
-
 ### Updating the state variance, $Q_0$
 
-Each person's initial persistent earnings is a draw from a normal with mean zero and variance $Q_0$. 
+Each person's initial persistent earnings is a draw from a normal with mean zero and variance $Q_0$.
 
 $$
 z_{i0} \sim N(0, Q_0)
@@ -1501,15 +1517,18 @@ $$
 \boxed{\widehat Q_0 = \frac{1}{N}\sum_{i=1}^{N}\left[\hat z_{i,0|T}^2 + M_{i,1|T}[2,2]\right]}
 $$
 
-### The recipe 
+### The recipe
 
-0. Initialize parameters and implement kalman smoother  
-1. Update F using the closed-form derivation  
-2. Compute the best intercepts $B^U$ and $B^E$ for that $F$.    
-3. Compute the trial variances. Given that $F$ and those intercepts, compute $Q^U$ and $Q^E$ from each group’s average expected squared residual. Use them to score the trial $F$  
-4. Keep the best-scoring $F$ and the intercepts and variances that went with it. Those five values become the new transition parameters together  
-5. Repeat the Kalman smoother using the updated parameters  
-
+1.  Initialize all seven parameters.\
+2.  Run the Kalman filter and smoother for every individual.\
+3.  Update $F$
+4.  Update $B^E$, $B^U$, conditional on the existing values of $Q^E$ and $Q^U$ and the new $F$\
+5.  Update $Q^E$ and $Q^U$\
+6.  Update $R$\
+7.  Update $Q_0$\
+8.  Evaluate the observed data log-likelihood using the updated parameters.\
+9.  Repeat steps 2-8 until convergence.\
+10. Run the Kalman smoother one final time using the estimated parameters.
 
 ## Coding the EM
 
@@ -1584,7 +1603,6 @@ EM_update_Fmat = function(ks, B_E, B_U, Q_E, Q_U, lE, lU) {
 
 ```
 
-
 ### Employment-specific intercepts $B^E, B^U$
 
 ```{r EM-update-Bs}
@@ -1611,8 +1629,8 @@ EM_update_Q = function(ks, lE, lU, F_mat, B_E, B_U) {
   
   # store zetas
   zeta = sapply(X = ks, FUN = function(x) x$zeta_smooth)
-  zeta_E = as.matrix(zeta[, which(lE)])
-  zeta_U = as.matrix(zeta[, which(lU)])
+  zeta_E = zeta[, lE, drop = FALSE]
+  zeta_U = zeta[, lU, drop = FALSE]
   
   # store covariance matrices 
   m_11 = sapply(X = ks, FUN = function(x) x$M_smooth[1,1])
@@ -1658,14 +1676,14 @@ EM_update_Q0 = function(ks) {
 
 ```
 
-### Log-likelihood scoring 
+### Log-likelihood scoring
 
 ```{r EM-update-log-likelihood}
 EM_update_log_likelihood = function(F_mat, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, df) {
   kf = kalman_filter(F_mat = F_mat, B_E = B_E, B_U = B_U, Q_E = Q_E, Q_U = Q_U,
                      zeta_0 = zeta_0, M_0 = M_0, R = R, df = df)
   ll = 0
-  for (i in 1:nrow(df)) {
+  for (i in seq_len(nrow(df))) {
     if (df[i, 'lE'] == 1) {
       v = df[i, 'y_t'] - kf[[i]]$zeta_minus[1, 1]   # forecast error
       S = kf[[i]]$M_minus[1, 1] + R                  # its variance
@@ -1680,8 +1698,6 @@ EM_update_log_likelihood = function(F_mat, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d
 ### Iterative umbrella while loop
 
 ```{r inputs}
-rm(list = setdiff(ls(), c(ls()[grepl('EM', ls())], 
-                          ls()[grepl('kalman', ls())])))
 B_E = 0.02
 B_U = -0.1
 Q_E = 0.04
@@ -1711,9 +1727,13 @@ check_df = function(df) {
     stop("df must be a numeric matrix (build it with cbind(), not data.frame())")
   if (!all(cols %in% colnames(df)))
     stop("df is missing column(s): ", paste(setdiff(cols, colnames(df)), collapse = ", "))
+  # Check finite identifiers and time indices
+  if (any(!is.finite(df[, c("id", "t")])))
+    stop("id and t must be finite")
   if (anyNA(df[, c('id', 't', 'lE', 'lU')]))
     stop("id, t, lE and lU must not contain missing values")
-  if (!all(df[, 'lE'] %in% c(0, 1)) || !all(df[, 'lU'] %in% c(0, 1)))
+  if (!all(df[, 'lE'] %in% c(0, 1)) ||
+      !all(df[, 'lU'] %in% c(0, 1)))
     stop("lE and lU must be 0 or 1")
   if (any(df[, 'lE'] + df[, 'lU'] != 1))
     stop("each row must have exactly one of lE, lU equal to 1")
@@ -1729,52 +1749,127 @@ check_df = function(df) {
   if (any(table(df[, 'id']) < 2))
     stop("every person needs at least 2 rows")
   if (sum(df[, 'lE']) == 0 || sum(df[, 'lU']) == 0)
-    stop("the dataset as a whole needs at least one employed row and one unemployed row ",
-         "(not every person needs both)")
-  message("df looks OK: ", length(unique(df[, 'id'])), " people, ", nrow(df), " rows, ",
-          sum(df[, 'lU']), " unemployed rows")
+    stop(
+      "the dataset as a whole needs at least one employed row and one unemployed row ",
+      "(not every person needs both)"
+    )
+  # Check finite earnings during employment
+  if (any(!is.finite(df[df[, "lE"] == 1, "y_t"])))
+    stop("Employed earnings must be finite")
+  
+  # Identify the first observation for each person
+  first_obs = !duplicated(df[, "id"])
+  
+  # Enforce Braxton baseline sampling convention
+  if (any(df[first_obs, "lE"] != 1))
+    stop("Each person must enter the panel employed")
+  
+  # Identify unemployment followed by employment
+  n_reemployment = sum(diff(df[, "id"]) == 0 &
+                         head(df[, "lU"], -1) == 1 &
+                         tail(df[, "lE"], -1) == 1)
+  
+  if (n_reemployment == 0)
+    stop("No re-employment observations: B_U and Q_U
+       cannot be identified from earnings")
+  message(
+    "df looks OK: ",
+    length(unique(df[, 'id'])),
+    " people, ",
+    nrow(df),
+    " rows, ",
+    sum(df[, 'lU']),
+    " unemployed rows"
+  )
   invisible(TRUE)
 }
 ```
 
 ```{r EM-update}
-EM_update = function(tol = 1e-6,
-                     iter = 0,
-                     ll_change = Inf,
-                     max_iter = 50,
-                     B_E = 0.02,
-                     B_U = -0.1,
-                     Q_E = 0.04,
-                     Q_U = 0.09,
-                     R = 0.05,
-                     F_0 = 0.93,
-                     Q_0 = 0.2,
-                     # initial state variance
-                     M_0
-                     
-                     = matrix(c(Q_0, 0, 0, 0), nrow = 2, byrow = TRUE),
-                     F_mat_0 = matrix(data = c(F_0, 0, 1, 0),
-                                      byrow = TRUE,
-                                      nrow = 2),
-                     zeta_0 = matrix(data = c(0, 0), ncol = 1),
-                     # initial state guess
-                     df) {
+EM_update = function(
+    df,
+    tol = 1e-6,
+    max_iter = 1000,
+    B_E = 0.02,
+    B_U = -0.1,
+    Q_E = 0.04,
+    Q_U = 0.09,
+    R = 0.05,
+    F_0 = 0.93,
+    Q_0 = 0.2
+) {
   # check the data matrix 
   check_df(df)
-    # split the data into one matrix per person, once
-  df_by_id = lapply(unique(df[, 'id']), function(i) df[df[, 'id'] == i, , drop = FALSE])
 
-  # create placeholder for the log-likelihood changes between iterations 
-  ll_path = list()
+  # Validate initial parameter guesses
+  variances = c(Q_E, Q_U, R, Q_0)
+  if (any(!is.finite(variances)) || any(variances <= 0)) {
+    stop("Initial variances must be finite and positive")
+  }
+
+  if (any(!is.finite(c(F_0, B_E, B_U)))) {
+    stop("Initial mean parameters must be finite")
+  }
+
+  if (length(tol) != 1 || !is.finite(tol) || tol <= 0) {
+    stop("tol must be finite and positive")
+  }
+
+  if (length(max_iter) != 1 || !is.finite(max_iter) ||
+      max_iter < 1 || max_iter != floor(max_iter)) {
+    stop("max_iter must be a positive integer")
+  }
   
-  # compute log-likelihood with initial parameter guesses
-  ll_old = sum(sapply(df_by_id, function(d)
-    EM_update_log_likelihood(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d)))
+  # create function vars
+  iter = 0
+  ll_change = Inf
+  converged = FALSE
   
-  # begin loop
-  while (ll_change > tol && iter < max_iter) {
+  # store persistence parameter matrix 
+  F_mat_0 = matrix(c(F_0, 0, 1, 0), nrow = 2, byrow = TRUE)
+  
+  # store initial state variance-covariance matrix 
+  M_0 = matrix(c(Q_0, 0, 0, 0), nrow = 2, byrow = TRUE)
+
+  # store initial state guess
+  zeta_0 = matrix(c(0, 0), ncol = 1)
+  
+  # split the data into one matrix per person, once
+  row_indices = split(seq_len(nrow(df)), factor(df[, "id"], levels = unique(df[, "id"])))
+  
+  df_by_id = lapply(row_indices, function(idx)
+    df[idx, , drop = FALSE])
+  
+  # Store likelihood changes and levels
+  ll_path = numeric()
+  ll_levels = numeric()
+
+  # Store initial parameter estimates (iteration zero)
+  parameter_path = list()
+  parameter_path[[1]] = c(
+    F = F_0,
+    B_E = B_E,
+    B_U = B_U,
+    Q_E = Q_E,
+    Q_U = Q_U,
+    R = R,
+    Q_0 = Q_0
+  )
+  
+  # Compute initial log-likelihood
+  ll_old = sum(sapply(df_by_id, function(d) {
+    EM_update_log_likelihood(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d)
+  }))
+  
+  if (!is.finite(ll_old))
+    stop("Initial log-likelihood is not finite")
+  
+  ll_levels[1] = ll_old
+  
+  # Begin EM iterations
+  while (!converged && iter < max_iter) {
     iter = iter + 1
-
+    
     # run kalman smoother with current parameter guesses on each individual
     ks_by_id = lapply(
       X = df_by_id,
@@ -1802,11 +1897,11 @@ EM_update = function(tol = 1e-6,
     F_mat_new = EM_update_Fmat(
       ks = ks,
       B_E = B_E,
-      B_U,
+      B_U = B_U,
       Q_E = Q_E,
       Q_U = Q_U,
-      lE = df[,'lE'] == 1,
-      lU = df[,'lU'] == 1
+      lE = df[, "lE"] == 1,
+      lU = df[, "lU"] == 1
     )
     
     # B^E, B^U
@@ -1829,6 +1924,16 @@ EM_update = function(tol = 1e-6,
     # Q_0 
     Q_0_new = mean(sapply(ks_by_id, EM_update_Q0))
 
+    # Validate updated parameters before overwriting old values
+    new_variances = c(Q_new$Q_E_new, Q_new$Q_U_new, R_new, Q_0_new)
+    if (any(!is.finite(new_variances)) || any(new_variances <= 0)) {
+      stop("Invalid variance estimate at iteration ", iter)
+    }
+
+    new_means = c(F_mat_new[1, 1], B_new$B_E_new, B_new$B_U_new)
+    if (any(!is.finite(new_means))) {
+      stop("Invalid mean parameter at iteration ", iter)
+    }
     # overwrite the old parameters with the new ones
     F_mat_0 = F_mat_new
     B_E = B_new$B_E_new
@@ -1838,15 +1943,68 @@ EM_update = function(tol = 1e-6,
     R = R_new
     Q_0 = Q_0_new
     M_0 = matrix(c(Q_0, 0, 0, 0), nrow = 2, byrow = TRUE)
+
+    # Store updated parameter estimates
+    parameter_path[[iter + 1]] = c(
+      F = F_mat_0[1, 1],
+      B_E = B_E,
+      B_U = B_U,
+      Q_E = Q_E,
+      Q_U = Q_U,
+      R = R,
+      Q_0 = Q_0
+    )
     
     # store the log-likelihood from the new parameters
-    ll_new = sum(sapply(unique(df[, 'id']), function(i)
-  EM_update_log_likelihood(F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R,
-                           df[df[, 'id'] == i, , drop = FALSE])))
+    ll_new = sum(sapply(df_by_id, function(d) {
+      EM_update_log_likelihood(
+        F_mat_0, zeta_0, B_E, B_U, Q_E, Q_U, M_0, R, d
+      )
+    }))
+
+    if (!is.finite(ll_new)) {
+      stop("Non-finite log-likelihood at iteration ", iter)
+    }
+
+    # Compute change and allow negligible floating-point error
     ll_change = ll_new - ll_old
-    ll_path[[iter]] = as.numeric(ll_change)
+    numerical_tol = 1e-10 * (1 + abs(ll_old))
+
+    if (ll_change < -numerical_tol) {
+      stop("Log-likelihood decreased at iteration ", iter,
+           " by ", abs(ll_change))
+    }
+
+    # Store likelihood diagnostics
+    ll_path[iter] = ll_change
+    ll_levels[iter + 1] = ll_new
+
+    # Assess convergence using relative likelihood improvement
+    relative_change = abs(ll_change) / (1 + abs(ll_old))
+    converged = relative_change <= tol
     ll_old = ll_new
   }
+
+  # Check whether convergence was achieved
+  if (!converged) {
+    warning("EM did not converge after ", iter, " iterations")
+  }
+
+  # Smooth states using final parameter estimates
+  ks_by_id = lapply(df_by_id, function(d) {
+    kalman_smoother(
+      F_mat = F_mat_0,
+      zeta_0 = zeta_0,
+      B_E = B_E,
+      B_U = B_U,
+      Q_E = Q_E,
+      Q_U = Q_U,
+      M_0 = M_0,
+      R = R,
+      df = d
+    )
+  })
+  ks = unlist(ks_by_id, recursive = FALSE)
   
   return(list(
     parameters = list(
@@ -1857,10 +2015,17 @@ EM_update = function(tol = 1e-6,
       Q_U = Q_U,
       R = R,
       Q_0 = Q_0
-    ), 
-    state = ks, 
+    ),
+    state = ks,
+    state_index = df[, c("id", "t"), drop = FALSE],
     quality_checks = list(
-      ll_path = ll_path
+      converged = converged,
+      iterations = iter,
+      log_likelihood = ll_old,
+      ll_path = ll_path,
+      ll_levels = ll_levels,
+      relative_change = relative_change,
+      parameter_path = do.call(rbind, parameter_path)
     )
   ))
 }
@@ -1877,7 +2042,3 @@ plot(
   xlab = 'iterations'
 )
 ```
-
-
-
-
